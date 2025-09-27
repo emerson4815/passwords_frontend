@@ -7,6 +7,5 @@ export const createStyles = (Color: Color) =>
       flex: 1,
       alignItems: "center",
       justifyContent: "center",
-      backgroundColor: "red",
     },
   });

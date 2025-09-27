@@ -2,7 +2,7 @@ import { Colors } from "@/src/constants/theme";
 import { Color } from "@/src/types/types";
 import * as LocalAuthentication from "expo-local-authentication";
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 import {
   Dimensions,
@@ -18,7 +18,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import ImageLogo from "../assets/images/icon-home.png";
 
 export default function Index() {
-  const [mainPage, setMainPage] = useState(false);
   const colorScheme = useColorScheme();
   const isDarkMode = colorScheme === "dark" ? true : false;
   const router = useRouter();
