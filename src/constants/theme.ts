@@ -6,26 +6,25 @@
 import { Platform } from "react-native";
 import { Color } from "../types/types";
 
-const tintColorLight = "#0a7ea4";
-const tintColorDark = "#fff";
-
-export const Colors: Color = {
-  light: {
-    text: "#11181C",
-    background: "#fff",
-    tint: tintColorLight,
-    icon: "#687076",
-    tabIconDefault: "#687076",
-    tabIconSelected: tintColorLight,
-  },
-  dark: {
-    text: "#ECEDEE",
-    background: "#151718",
-    tint: tintColorDark,
-    icon: "#9BA1A6",
-    tabIconDefault: "#9BA1A6",
-    tabIconSelected: tintColorDark,
-  },
+export const Colors = (isDarkMode: boolean): Color => {
+  return {
+    text: isDarkMode ? "#ECEDEE" : "#11181C",
+    subTitle: isDarkMode ? "#94a4b4" : "#2e3c45",
+    background: isDarkMode ? "#0f4058" : "#98d8f8",
+    backgroundReverse: !isDarkMode ? "#0f4058" : "#98d8f8",
+    tint: isDarkMode ? "#fff" : "#0a7ea4",
+    icon: isDarkMode ? "#9BA1A6" : "#687076",
+    tabIconDefault: isDarkMode ? "#9BA1A6" : "#687076",
+    tabIconSelected: isDarkMode ? "#fff" : "#0a7ea4",
+  };
+  // dark: {
+  //   text: ,
+  //   background: "#151718",
+  //   tint: tintColorDark,
+  //   icon: "#9BA1A6",
+  //   tabIconDefault: "#9BA1A6",
+  //   tabIconSelected: tintColorDark,
+  // },
 };
 
 export const Fonts = Platform.select({

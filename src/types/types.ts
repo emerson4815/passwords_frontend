@@ -1,10 +1,8 @@
 export interface Color {
-  light: Pallet;
-  dark: Pallet;
-}
-export interface Pallet {
   text: string;
   background: string;
+  subTitle: string;
+  backgroundReverse: string;
   tint: string;
   icon: string;
   tabIconDefault: string;

@@ -1,22 +1,27 @@
 import { HeaderComponent } from "@/src/components/Header";
 import { Colors } from "@/src/constants/theme";
 import React from "react";
-import { Text, useColorScheme } from "react-native";
+import { Text, useColorScheme, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "./styles";
+import { createStyles } from "./styles";
 
 export function HomePage() {
   const colorScheme = useColorScheme();
   const isDarkMode = colorScheme == "dark" ? true : false;
+  const styles = createStyles(Colors(isDarkMode));
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={styles.container}>
+    <SafeAreaProvider
+      style={{ backgroundColor: Colors(isDarkMode).background }}
+    >
+      <SafeAreaView style={{ flex: 1 }}>
         <HeaderComponent />
-        <Text>Home Works</Text>
-        <Text style={{ color: Colors[colorScheme ?? "light"].text }}>
-          É modo escuro? {isDarkMode.toString()}
-        </Text>
+        <View style={styles.container}>
+          <Text>Home Works</Text>
+          <Text style={{ color: Colors(isDarkMode).text }}>
+            É modo escuro? {isDarkMode.toString()}
+          </Text>
+        </View>
       </SafeAreaView>
     </SafeAreaProvider>
   );
