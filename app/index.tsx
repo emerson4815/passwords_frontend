@@ -19,9 +19,8 @@ import ImageLogo from "../assets/images/icon-home.png";
 
 export default function Index() {
   const colorScheme = useColorScheme();
-  const isDarkMode = colorScheme === "dark" ? true : false;
   const router = useRouter();
-  const styles = createStyles(Colors(isDarkMode));
+  const styles = createStyles(Colors);
 
   useEffect(() => {
     // handleBiometricAuth();
@@ -63,9 +62,7 @@ export default function Index() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
-        <StatusBar
-          barStyle={colorScheme === "dark" ? "light-content" : "dark-content"}
-        />
+        <StatusBar barStyle={"light-content"} />
         <View
           style={{
             flex: 0.5,
@@ -112,11 +109,12 @@ const createStyles = (Color: Color) =>
     },
     subTitle: {
       color: Color.background,
+      //color: "#fff",
       fontFamily: "QuickSand-Semibold",
       width: "100%",
     },
     buttonContainer: {
-      backgroundColor: Color.backgroundReverse,
+      backgroundColor: "#FFbf00",
       padding: 10,
       borderRadius: 7,
     },

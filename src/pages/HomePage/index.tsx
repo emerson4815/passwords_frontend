@@ -3,7 +3,7 @@ import { PasswordsDeleted } from "@/src/components/TabView/PasswordsDeleted";
 import { PasswordsList } from "@/src/components/TabView/PasswordsList";
 import { Colors } from "@/src/constants/theme";
 import React from "react";
-import { useColorScheme, useWindowDimensions } from "react-native";
+import { useWindowDimensions } from "react-native";
 import { SceneMap, TabBar, TabView } from "react-native-tab-view";
 
 const renderScene = SceneMap({
@@ -18,8 +18,6 @@ const routes = [
 ];
 
 export function HomePage() {
-  const colorScheme = useColorScheme();
-  const isDarkMode = colorScheme === "dark" ? true : false;
   const layout = useWindowDimensions();
   const [index, setIndex] = React.useState(0);
 
@@ -30,9 +28,9 @@ export function HomePage() {
         indicatorStyle={{
           backgroundColor: "#ffbf00",
         }}
-        style={{ backgroundColor: Colors(isDarkMode).background }}
-        activeColor={Colors(isDarkMode).tabIconSelected}
-        inactiveColor={Colors(isDarkMode).tabIconDefault}
+        style={{ backgroundColor: Colors.background }}
+        activeColor={Colors.tabIconSelected}
+        inactiveColor={Colors.tabIconDefault}
       />
     );
   };
@@ -44,6 +42,7 @@ export function HomePage() {
       renderScene={renderScene}
       onIndexChange={setIndex}
       initialLayout={{ width: layout.width }}
+      style={{ backgroundColor: "#eee" }}
     />
   );
 }

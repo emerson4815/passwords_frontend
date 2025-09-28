@@ -6,17 +6,15 @@
 import { Platform } from "react-native";
 import { Color } from "../types/types";
 
-export const Colors = (isDarkMode: boolean): Color => {
-  return {
-    text: isDarkMode ? "#ECEDEE" : "#11181C",
-    subTitle: isDarkMode ? "#94a4b4" : "#2e3c45",
-    background: isDarkMode ? "#0f4058" : "#98d8f8",
-    backgroundReverse: !isDarkMode ? "#0f4058" : "#98d8f8",
-    tint: isDarkMode ? "#fff" : "#0a7ea4",
-    icon: isDarkMode ? "#9BA1A6" : "#687076",
-    tabIconDefault: isDarkMode ? "#9BA1A6" : "#687076",
-    tabIconSelected: isDarkMode ? "#fff" : "#0a7ea4",
-  };
+export const Colors: Color = {
+  text: "#ECEDEE",
+  subTitle: "#94a4b4",
+  background: "#222e49",
+  tint: "#fff",
+  icon: "#9BA1A6",
+  tabIconDefault: "#9BA1A6",
+  tabIconSelected: "#fff",
+
   // dark: {
   //   text: ,
   //   background: "#151718",
