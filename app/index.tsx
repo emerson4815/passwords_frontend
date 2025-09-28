@@ -11,14 +11,12 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
-  useColorScheme,
-  View,
+  View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ImageLogo from "../assets/images/icon-home.png";
 
 export default function Index() {
-  const colorScheme = useColorScheme();
   const router = useRouter();
   const styles = createStyles(Colors);
 
@@ -115,7 +113,8 @@ const createStyles = (Color: Color) =>
     },
     buttonContainer: {
       backgroundColor: "#FFbf00",
-      padding: 10,
+      padding: 15,
       borderRadius: 7,
+      width: "95%"
     },
   });

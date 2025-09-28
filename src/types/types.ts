@@ -7,3 +7,15 @@ export interface Color {
   tabIconDefault: string;
   tabIconSelected: string;
 }
+
+export interface CharacterType {
+  id: number;
+  label: string;
+  value: string;
+  isSelected: boolean
+}
+
+export interface GeneratedPassword {
+  length: number;
+  password: string;
+}

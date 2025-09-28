@@ -42,7 +42,7 @@ export function HomePage() {
       renderScene={renderScene}
       onIndexChange={setIndex}
       initialLayout={{ width: layout.width }}
-      style={{ backgroundColor: "#eee" }}
+      style={{ backgroundColor: "#ddd" }}
     />
   );
 }
