@@ -5,10 +5,11 @@ import {
   NUMERICS,
 } from "@/src/constants/characters";
 import { Colors } from "@/src/constants/theme";
-import { CharacterType, GeneratedPassword } from "@/src/types/types";
+import { CharacterType, GeneratedPassword, ModalRef } from "@/src/types/types";
 import Slider from "@react-native-community/slider";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Dimensions, Text, TouchableOpacity, View } from "react-native";
+import { ModalSavePassword } from "../../Modals/ModalSavePassword";
 import { CharacterSelectComponent } from "./CharacterSelectComponent";
 import { createStyles } from "./styles";
 
@@ -17,6 +18,8 @@ export function Main() {
   const [genedatedPassword, setGeneratedPassword] = useState<GeneratedPassword>(
     { length: 5, password: "" }
   );
+
+  const modalRef = useRef<ModalRef>(null);
 
   const styles = createStyles(Colors);
 
@@ -78,61 +81,88 @@ export function Main() {
   };
 
   return (
-    <View style={{ flex: 1, alignItems: "center" }}>
-      <Text style={styles.textTitle}>Senha Gerada</Text>
-      <Text style={styles.passwordContainer}>{genedatedPassword.password}</Text>
-      <Text style={styles.textSize}>
-        Tamanho da senha {genedatedPassword.length}
-      </Text>
-      <Slider
-        style={{ width: Dimensions.get("screen").width * 0.7, height: 30 }}
-        minimumValue={5}
-        maximumValue={15}
-        step={1}
-        onSlidingStart={() =>
-          setGeneratedPassword((prevState) => ({ ...prevState, password: "" }))
-        }
-        thumbTintColor="#222e49"
-        minimumTrackTintColor="#222e49"
-        maximumTrackTintColor="#222e49"
-        value={genedatedPassword.length}
-        onValueChange={(newValue) =>
-          setGeneratedPassword((prevState) => ({
-            ...prevState,
-            length: newValue,
-          }))
-        }
-      />
-
-      <CharacterSelectComponent
-        characters={characters}
-        handleSelectChar={handleSelectChar}
-        handleGeneratePassword={handleGeneratePassword}
-        generateAnother={genedatedPassword.password !== ""}
-      />
-      <TouchableOpacity
-        //onPress={handleGeneratePassword}
-        style={[
-          styles.buttonSubmit,
-          {
-            backgroundColor:
-              genedatedPassword.password === "" ? "#9c9a9a" : "#FFbf00",
-          },
-        ]}
-        disabled={genedatedPassword.password === ""}
+    <View
+      style={{
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <View
+        style={{
+          flex: 0.3,
+          // backgroundColor: "red",
+          width: "100%",
+          justifyContent: "flex-end",
+          alignItems: "center",
+        }}
       >
-        <Text
-          style={[
-            styles.textSubmit,
-            { color: genedatedPassword.password === "" ? "#555" : "#000" },
-          ]}
-        >
-          Salvar Senha Gerada
+        <Text style={styles.textTitle}>Senha Gerada</Text>
+        <Text style={styles.passwordContainer}>
+          {genedatedPassword.password}
         </Text>
-      </TouchableOpacity>
-      <TouchableOpacity style={styles.buttonSubmit}>
-        <Text style={styles.textSubmit}>Digitar Senha</Text>
-      </TouchableOpacity>
+      </View>
+      <View
+        style={{
+          flex: 0.2,
+          // backgroundColor: "purple",
+          width: "100%",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Text style={styles.textSize}>
+          Tamanho da senha {genedatedPassword.length}
+        </Text>
+        <Slider
+          style={{ width: Dimensions.get("screen").width * 0.7, height: 30 }}
+          minimumValue={5}
+          maximumValue={15}
+          step={1}
+          onSlidingStart={() =>
+            setGeneratedPassword((prevState) => ({
+              ...prevState,
+              password: "",
+            }))
+          }
+          thumbTintColor="#222e49"
+          minimumTrackTintColor="#222e49"
+          maximumTrackTintColor="#222e49"
+          value={genedatedPassword.length}
+          onValueChange={(newValue) =>
+            setGeneratedPassword((prevState) => ({
+              ...prevState,
+              length: newValue,
+            }))
+          }
+        />
+      </View>
+      <View
+        style={{
+          flex: 0.5,
+          // backgroundColor: "pink",
+          justifyContent: "flex-start",
+          width: "100%",
+          alignItems: "center",
+        }}
+      >
+        <CharacterSelectComponent
+          characters={characters}
+          handleSelectChar={handleSelectChar}
+          handleGeneratePassword={handleGeneratePassword}
+          generateAnother={genedatedPassword.password !== ""}
+        />
+        <TouchableOpacity
+          onPress={() => modalRef.current?.open()}
+          style={styles.buttonSubmit}
+        >
+          <Text style={styles.textSubmit}>Salvar Senha</Text>
+        </TouchableOpacity>
+        <ModalSavePassword
+          ref={modalRef}
+          password={genedatedPassword.password}
+        />
+      </View>
     </View>
   );
 }

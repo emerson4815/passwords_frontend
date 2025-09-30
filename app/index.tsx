@@ -1,8 +1,7 @@
 import { Colors } from "@/src/constants/theme";
 import { Color } from "@/src/types/types";
 import * as LocalAuthentication from "expo-local-authentication";
-import { useRouter } from "expo-router";
-import { useEffect } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
 
 import {
   Dimensions,
@@ -20,9 +19,10 @@ export default function Index() {
   const router = useRouter();
   const styles = createStyles(Colors);
 
-  useEffect(() => {
-    // handleBiometricAuth();
-  }, []);
+  useFocusEffect(() => {
+    handleBiometricAuth();
+    console.log(12345);
+  });
 
   const handleBiometricAuth = async () => {
     const isBiometricAvaliable = await LocalAuthentication.hasHardwareAsync();
@@ -113,7 +113,7 @@ const createStyles = (Color: Color) =>
     },
     buttonContainer: {
       backgroundColor: "#FFbf00",
-      padding: 7,
+      padding: 15,
       borderRadius: 7,
       width: "100%",
     },

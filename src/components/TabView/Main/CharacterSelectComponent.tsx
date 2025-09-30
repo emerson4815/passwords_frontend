@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   },
   textLabel: { fontFamily: "QuickSand-Semibold", padding: 5 },
   buttonSubmit: {
-    marginTop: 17,
+    marginTop: "13%",
     backgroundColor: "#FFbf00",
     padding: 7,
     borderRadius: 7,
