@@ -12,10 +12,15 @@ export interface CharacterType {
   id: number;
   label: string;
   value: string;
-  isSelected: boolean
+  isSelected: boolean;
 }
 
 export interface GeneratedPassword {
   length: number;
   password: string;
+}
+
+export interface ModalRef {
+  open: () => void;
+  close: () => void;
 }
