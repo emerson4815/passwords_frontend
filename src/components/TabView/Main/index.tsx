@@ -4,24 +4,24 @@ import {
   LOWERCASE,
   NUMERICS,
 } from "@/src/constants/characters";
-import { Colors } from "@/src/constants/theme";
 import { CharacterType, GeneratedPassword, ModalRef } from "@/src/types/types";
 import Slider from "@react-native-community/slider";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Dimensions, Text, TouchableOpacity, View } from "react-native";
 import { ModalSavePassword } from "../../Modals/ModalSavePassword";
 import { CharacterSelectComponent } from "./CharacterSelectComponent";
-import { createStyles } from "./styles";
+import { styles } from "./styles";
 
 export function Main() {
   const [characters, setCharacters] = useState<CharacterType[]>(characterslist);
   const [genedatedPassword, setGeneratedPassword] = useState<GeneratedPassword>(
-    { length: 5, password: "" }
+    { length: 10, password: "" }
   );
+  useEffect(() => {
+    setGeneratedPassword({ length: 10, password: "" });
+  }, []);
 
   const modalRef = useRef<ModalRef>(null);
-
-  const styles = createStyles(Colors);
 
   const handleGeneratePassword = () => {
     let chars = "";

@@ -6,20 +6,20 @@ import React from "react";
 import { useWindowDimensions } from "react-native";
 import { SceneMap, TabBar, TabView } from "react-native-tab-view";
 
-const renderScene = SceneMap({
-  main: Main,
-  passwords: PasswordsList,
-  trash: PasswordsDeleted,
-});
-const routes = [
-  { key: "main", title: "Principal" },
-  { key: "passwords", title: "Senhas Salvas" },
-  { key: "trash", title: "Lixeira" },
-];
-
 export function HomePage() {
   const layout = useWindowDimensions();
   const [index, setIndex] = React.useState(0);
+
+  const renderScene = SceneMap({
+    main: Main,
+    passwords: () => <PasswordsList index={index} />,
+    trash: PasswordsDeleted,
+  });
+  const routes = [
+    { key: "main", title: "Principal" },
+    { key: "passwords", title: "Senhas Salvas" },
+    { key: "trash", title: "Lixeira" },
+  ];
 
   const renderTabBar = (props: any) => {
     return (

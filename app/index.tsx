@@ -1,5 +1,4 @@
 import { Colors } from "@/src/constants/theme";
-import { Color } from "@/src/types/types";
 import * as LocalAuthentication from "expo-local-authentication";
 import { useFocusEffect, useRouter } from "expo-router";
 
@@ -17,7 +16,6 @@ import ImageLogo from "../assets/images/icon-home.png";
 
 export default function Index() {
   const router = useRouter();
-  const styles = createStyles(Colors);
 
   useFocusEffect(() => {
     handleBiometricAuth();
@@ -89,32 +87,31 @@ export default function Index() {
   );
 }
 
-const createStyles = (Color: Color) =>
-  StyleSheet.create({
-    container: { flex: 1, backgroundColor: Color.background },
-    content: {
-      backgroundColor: Color.background,
-      flex: 0.5,
-      justifyContent: "space-between",
-      alignItems: "center",
-    },
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: Colors.background },
+  content: {
+    backgroundColor: Colors.background,
+    flex: 0.5,
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
 
-    textTitle: {
-      fontFamily: "QuickSand-Bold",
-      fontSize: Dimensions.get("screen").width * 0.07,
-      textAlign: "center",
-      color: Color.text,
-    },
-    subTitle: {
-      color: Color.background,
-      //color: "#fff",
-      fontFamily: "QuickSand-Semibold",
-      width: "100%",
-    },
-    buttonContainer: {
-      backgroundColor: "#FFbf00",
-      padding: 15,
-      borderRadius: 7,
-      width: "100%",
-    },
-  });
+  textTitle: {
+    fontFamily: "QuickSand-Bold",
+    fontSize: Dimensions.get("screen").width * 0.07,
+    textAlign: "center",
+    color: Colors.text,
+  },
+  subTitle: {
+    color: Colors.background,
+    //color: "#fff",
+    fontFamily: "QuickSand-Semibold",
+    width: "100%",
+  },
+  buttonContainer: {
+    backgroundColor: "#FFbf00",
+    padding: 15,
+    borderRadius: 7,
+    width: "100%",
+  },
+});

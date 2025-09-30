@@ -1,23 +1,17 @@
+import { accountStorage } from "@/src/services/accountStorage";
 import { ModalRef } from "@/src/types/types";
-import {
-  forwardRef,
-  PropsWithChildren,
-  useEffect,
-  useImperativeHandle,
-  useState,
-} from "react";
+import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { TextInputComponent } from "../TextInput";
 
-type Props = PropsWithChildren<{
+type Props = {
   password: string;
-}>;
+};
 
 export const ModalSavePassword = forwardRef<ModalRef, Props>(
   ({ password }, ref) => {
     const [visible, setVisible] = useState(false);
     const [newPassword, setNewPassword] = useState({
-      id: "",
       account: "",
       password: "",
     });
@@ -30,7 +24,7 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
       newPassword.account === "" || newPassword.password === "";
 
     const handleClose = () => {
-      setNewPassword({ id: "", account: "", password: password });
+      setNewPassword({ account: "", password: password });
       setVisible(false);
     };
 
@@ -38,6 +32,15 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
       open: () => setVisible(true),
       close: () => setVisible(false),
     }));
+
+    const handleSave = () => {
+      try {
+        accountStorage.add(newPassword.account, newPassword.password);
+        handleClose();
+      } catch (e: any) {
+        alert(e.message);
+      }
+    };
 
     return (
       <Modal
@@ -80,7 +83,7 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
                     borderColor: "#aaa",
                   },
                 ]}
-                onPress={handleClose}
+                onPress={handleSave}
               >
                 <Text style={[styles.textButton, { color: "#fff" }]}>
                   Salvar
