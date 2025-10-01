@@ -1,6 +1,13 @@
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
-import ToastProvider from "toastify-react-native";
+import { Dimensions } from "react-native";
+import Toast, {
+  ErrorToast,
+  InfoToast,
+  SuccessToast,
+} from "react-native-toast-message";
+
+const { width } = Dimensions.get("window");
 
 export default function RootLayout() {
   useFonts({
@@ -8,7 +15,46 @@ export default function RootLayout() {
     "QuickSand-Semibold": require("../src/fonts/Quicksand_SemiBold.ttf"),
     "QuickSand-Bold": require("../src/fonts/Quicksand_Bold.ttf"),
   });
-
+  const toastConfig = {
+    success: (props: any) => (
+      <SuccessToast
+        {...props}
+        style={{
+          borderLeftColor: "#2eb62e",
+          borderLeftWidth: 7,
+        }}
+        text1Style={{
+          fontSize: width * 0.03,
+          fontFamily: "QuickSand-Semibold",
+        }}
+      />
+    ),
+    info: (props: any) => (
+      <InfoToast
+        {...props}
+        style={{
+          borderLeftWidth: 7,
+          borderLeftColor: "orange",
+        }}
+        text1Style={{
+          fontSize: width * 0.03,
+          fontFamily: "QuickSand-Semibold",
+        }}
+      />
+    ),
+    error: (props: any) => (
+      <ErrorToast
+        {...props}
+        style={{
+          borderLeftWidth: 7,
+          borderLeftColor: "red",
+        }}
+        text1Style={{
+          fontFamily: "QuickSand-Semibold",
+        }}
+      />
+    ),
+  };
   return (
     <>
       <Stack
@@ -16,7 +62,7 @@ export default function RootLayout() {
           headerShown: false,
         }}
       />
-      <ToastProvider />
+      <Toast config={toastConfig} />
     </>
   );
 }

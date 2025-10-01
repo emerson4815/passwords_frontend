@@ -1,4 +1,5 @@
 import { Colors } from "@/src/constants/theme";
+import CustomToast from "@/src/utils/toast";
 import * as LocalAuthentication from "expo-local-authentication";
 import { useFocusEffect, useRouter } from "expo-router";
 
@@ -12,7 +13,6 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Toast } from "toastify-react-native";
 import ImageLogo from "../assets/images/icon-home.png";
 
 export default function Index() {
@@ -26,15 +26,17 @@ export default function Index() {
     const isBiometricAvaliable = await LocalAuthentication.hasHardwareAsync();
     if (!isBiometricAvaliable) {
       {
-        handleGoToMain();
-        return Toast.success("Não tem biometria!");
+        CustomToast("info", "Não tem biometria salva!");
+        setTimeout(() => {
+          handleGoToMain();
+        }, 1000);
       }
     }
 
     const saveBiometrics = await LocalAuthentication.isEnrolledAsync();
 
     if (!saveBiometrics) {
-      Toast.success("Não tem biometria salva");
+      CustomToast("info", "Não tem biometria salva!");
       setTimeout(() => {
         handleGoToMain();
       }, 1000);

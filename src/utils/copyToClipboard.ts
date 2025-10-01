@@ -1,9 +1,8 @@
 import * as Clipboard from "expo-clipboard";
-import { Toast } from "toastify-react-native";
+import CustomToast from "./toast";
 
 export const copyToClipboard = async (password: string) => {
   await Clipboard.setStringAsync(password);
-  Toast.success("Senha copiada para a área de transferência!");
-
+  CustomToast("success", "Senha copiada com sucesso!");
   // ToastMessage("Senha copiada para a área de transferência!", "error");
 };
