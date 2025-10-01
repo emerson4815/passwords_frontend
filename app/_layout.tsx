@@ -38,6 +38,7 @@ export default function RootLayout() {
         style={{
           borderLeftWidth: 7,
           borderLeftColor: "orange",
+          marginTop: "17%",
         }}
         text1Style={{
           fontSize: width * 0.03,

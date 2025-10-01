@@ -1,4 +1,3 @@
-import { Colors } from "@/src/constants/theme";
 import { Account, ModalRef } from "@/src/types/types";
 import { copyToClipboard } from "@/src/utils/copyToClipboard";
 import CustomToast from "@/src/utils/toast";
@@ -9,6 +8,7 @@ import {
 } from "@expo/vector-icons";
 import React, { useRef, useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Colors } from "../constants/theme";
 import { accountStorage } from "../services/accountStorage";
 import { ModalConfirm } from "./Modals/ModalConfirm";
 
@@ -61,7 +61,13 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
         const itemToShow = idsToShow.includes(item.id);
 
         return (
-          <View style={styles.passwordItem} key={item.id}>
+          <View
+            style={[
+              styles.passwordItem,
+              { backgroundColor: isTrash ? "#801d1d" : Colors.background },
+            ]}
+            key={item.id}
+          >
             <View
               style={{
                 flexDirection: "row",
@@ -73,9 +79,19 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
                 onPress={() => handleShowPasswords(item.id)}
                 style={{ width: "65%" }}
               >
-                <Text style={styles.account}>Conta: {item.account}</Text>
+                <Text style={styles.account}>
+                  Conta:{" "}
+                  <Text style={{ fontFamily: "QuickSand-Regular" }}>
+                    {item.account}
+                  </Text>
+                </Text>
                 <Text style={styles.password}>
-                  Senha: {itemToShow ? item.password : "**********"}
+                  Senha:{" "}
+                  <Text style={{ fontFamily: "QuickSand-Regular" }}>
+                    {itemToShow
+                      ? item.password
+                      : "*  *  *  *  *  *  *  *  *  *"}
+                  </Text>
                 </Text>
               </TouchableOpacity>
               <View
@@ -137,7 +153,6 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
 
 const styles = StyleSheet.create({
   passwordItem: {
-    backgroundColor: Colors.background,
     width: "95%",
     alignSelf: "center",
     marginVertical: 5,
@@ -146,9 +161,11 @@ const styles = StyleSheet.create({
   account: {
     color: "#FFF",
     padding: 5,
+    fontFamily: "QuickSand-Bold",
   },
   password: {
     color: "#FFF",
     padding: 5,
+    fontFamily: "QuickSand-Bold",
   },
 });

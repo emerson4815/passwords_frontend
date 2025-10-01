@@ -18,7 +18,7 @@ export default function Index() {
   const router = useRouter();
 
   useFocusEffect(() => {
-    // handleBiometricAuth();
+    handleBiometricAuth();
   });
 
   const handleBiometricAuth = async () => {

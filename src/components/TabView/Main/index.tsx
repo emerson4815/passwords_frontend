@@ -190,7 +190,7 @@ export function Main() {
           onPress={() => modalRef.current?.open()}
           style={styles.buttonSubmit}
         >
-          <Text style={styles.textSubmit}>Salvar Senha</Text>
+          <Text style={styles.textSubmit}>Adicionar Senha</Text>
         </TouchableOpacity>
         <ModalSavePassword
           ref={modalRef}
