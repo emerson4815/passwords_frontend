@@ -1,5 +1,6 @@
 import React from "react";
 
+import { Colors } from "@/src/constants/theme";
 import { CharacterType } from "@/src/types/types";
 import { MaterialIcons } from "@expo/vector-icons";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
@@ -33,7 +34,7 @@ export function CharacterSelectComponent({
             ]}
           >
             <MaterialIcons
-              color={item.isSelected ? "#52e8fcff" : "#64748b"}
+              color={item.isSelected ? Colors.background : "gray"}
               size={23}
               name={
                 item.isSelected
@@ -44,7 +45,7 @@ export function CharacterSelectComponent({
             <Text
               style={[
                 styles.textLabel,
-                { color: item.isSelected ? undefined : "gray" },
+                { color: item.isSelected ? Colors.background : "gray" },
               ]}
             >
               {item.label}
@@ -78,6 +79,7 @@ const styles = StyleSheet.create({
   buttonSubmit: {
     marginTop: "13%",
     backgroundColor: "#FFbf00",
+    elevation: 3,
     padding: 7,
     borderRadius: 7,
     width: "50%",

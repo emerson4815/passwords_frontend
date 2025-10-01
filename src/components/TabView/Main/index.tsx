@@ -10,6 +10,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import Slider from "@react-native-community/slider";
 import React, { useEffect, useRef, useState } from "react";
 import { Dimensions, Text, TouchableOpacity, View } from "react-native";
+import { Logo } from "../../Logo";
 import { ModalSavePassword } from "../../Modals/ModalSavePassword";
 import { CharacterSelectComponent } from "./CharacterSelectComponent";
 import { styles } from "./styles";
@@ -92,25 +93,40 @@ export function Main() {
     >
       <View
         style={{
-          flex: 0.3,
+          // flex: 0.3,
           // backgroundColor: "red",
           width: "100%",
           justifyContent: "flex-end",
           alignItems: "center",
         }}
       >
+        <Logo />
+        {}
         <Text style={styles.textTitle}>Senha Gerada</Text>
 
         <TouchableOpacity
           style={styles.passwordContainer}
-          onPress={() => copyToClipboard(genedatedPassword.password)}
+          onPress={
+            genedatedPassword.password != ""
+              ? () => copyToClipboard(genedatedPassword.password)
+              : undefined
+          }
         >
-          <Text style={styles.textPassword}>{genedatedPassword.password}</Text>
+          <Text
+            style={[
+              styles.textPassword,
+              { color: genedatedPassword.password != "" ? undefined : "grey" },
+            ]}
+          >
+            {genedatedPassword.password != ""
+              ? genedatedPassword.password
+              : "Clique em Gerar Senha"}
+          </Text>
           {genedatedPassword.password !== "" && (
             <MaterialIcons
               style={{ width: "10%" }}
               name={"content-copy"}
-              color={"#fff"}
+              color={"#000"}
               size={24}
             />
           )}
@@ -118,7 +134,7 @@ export function Main() {
       </View>
       <View
         style={{
-          flex: 0.2,
+          // flex: 0.2,
           // backgroundColor: "purple",
           width: "100%",
           alignItems: "center",
@@ -129,7 +145,11 @@ export function Main() {
           Tamanho da senha {genedatedPassword.length}
         </Text>
         <Slider
-          style={{ width: Dimensions.get("screen").width * 0.7, height: 30 }}
+          style={{
+            width: Dimensions.get("screen").width * 0.7,
+            height: 30,
+            marginBottom: 13,
+          }}
           minimumValue={5}
           maximumValue={15}
           step={1}
@@ -153,7 +173,7 @@ export function Main() {
       </View>
       <View
         style={{
-          flex: 0.5,
+          // flex: 0.5,
           // backgroundColor: "pink",
           justifyContent: "flex-start",
           width: "100%",

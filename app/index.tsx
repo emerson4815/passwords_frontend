@@ -3,9 +3,9 @@ import CustomToast from "@/src/utils/toast";
 import * as LocalAuthentication from "expo-local-authentication";
 import { useFocusEffect, useRouter } from "expo-router";
 
+import { Logo } from "@/src/components/Logo";
 import {
   Dimensions,
-  Image,
   StatusBar,
   StyleSheet,
   Text,
@@ -13,13 +13,12 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import ImageLogo from "../assets/images/icon-home.png";
 
 export default function Index() {
   const router = useRouter();
 
   useFocusEffect(() => {
-    handleBiometricAuth();
+    // handleBiometricAuth();
   });
 
   const handleBiometricAuth = async () => {
@@ -27,9 +26,7 @@ export default function Index() {
     if (!isBiometricAvaliable) {
       {
         CustomToast("info", "Não tem biometria salva!");
-        setTimeout(() => {
-          handleGoToMain();
-        }, 1000);
+        handleGoToMain();
       }
     }
 
@@ -37,9 +34,7 @@ export default function Index() {
 
     if (!saveBiometrics) {
       CustomToast("info", "Não tem biometria salva!");
-      setTimeout(() => {
-        handleGoToMain();
-      }, 1000);
+      handleGoToMain();
     }
 
     const biometricAuth = await LocalAuthentication.authenticateAsync({
@@ -73,12 +68,9 @@ export default function Index() {
           <Text style={styles.textTitle}>Gerenciador de Senhas</Text>
         </View>
         <View style={{ alignItems: "center", flex: 1 }}>
-          <Image
-            source={ImageLogo}
-            style={{ width: 100, height: 155, resizeMode: "contain" }}
-          />
+          <Logo />
           <TouchableOpacity
-            onPress={handleGoToMain}
+            onPress={handleBiometricAuth}
             style={styles.buttonContainer}
           >
             <Text style={styles.subTitle}>
@@ -109,13 +101,16 @@ const styles = StyleSheet.create({
   subTitle: {
     color: Colors.background,
     //color: "#fff",
+    textAlign: "center",
     fontFamily: "QuickSand-Semibold",
-    width: "100%",
+    // width: "100%",
   },
   buttonContainer: {
     backgroundColor: "#FFbf00",
     padding: 15,
     borderRadius: 7,
     width: "100%",
+    paddingVertical: 15,
+    paddingHorizontal: 10,
   },
 });

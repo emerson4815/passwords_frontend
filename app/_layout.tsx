@@ -10,11 +10,14 @@ import Toast, {
 const { width } = Dimensions.get("window");
 
 export default function RootLayout() {
-  useFonts({
+  const [fontsLoaded] = useFonts({
     "QuickSand-Regular": require("../src/fonts/Quicksand_Regular.ttf"),
     "QuickSand-Semibold": require("../src/fonts/Quicksand_SemiBold.ttf"),
     "QuickSand-Bold": require("../src/fonts/Quicksand_Bold.ttf"),
   });
+  if (!fontsLoaded) {
+    return null; // ou <AppLoading /> se quiser splash enquanto carrega
+  }
   const toastConfig = {
     success: (props: any) => (
       <SuccessToast
@@ -22,10 +25,10 @@ export default function RootLayout() {
         style={{
           borderLeftColor: "#2eb62e",
           borderLeftWidth: 7,
+          marginTop: "17%",
         }}
         text1Style={{
           fontSize: width * 0.03,
-          fontFamily: "QuickSand-Semibold",
         }}
       />
     ),

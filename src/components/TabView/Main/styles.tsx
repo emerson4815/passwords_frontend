@@ -5,23 +5,24 @@ export const styles = StyleSheet.create({
   textTitle: {
     fontFamily: "QuickSand-Bold",
     color: Colors.background,
-    marginTop: 17,
+    marginVertical: 5,
+
     width: "100%",
     textAlign: "center",
   },
   passwordContainer: {
-    backgroundColor: Colors.background,
+    backgroundColor: "#fff",
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
     width: "75%",
     borderRadius: 7,
-    marginVertical: 17,
+    marginBottom: 17,
   },
   textPassword: {
     width: "90%",
     padding: 13,
-    color: "white",
+    //color: "white",
     textAlign: "center",
     fontFamily: "QuickSand-Semibold",
   },
@@ -44,6 +45,7 @@ export const styles = StyleSheet.create({
     width: "50%",
     alignSelf: "center",
     marginTop: 13,
+    elevation: 3,
   },
   textSubmit: {
     textAlign: "center",
