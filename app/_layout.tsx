@@ -1,5 +1,6 @@
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
+import ToastProvider from "toastify-react-native";
 
 export default function RootLayout() {
   useFonts({
@@ -9,10 +10,13 @@ export default function RootLayout() {
   });
 
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-      }}
-    />
+    <>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+        }}
+      />
+      <ToastProvider />
+    </>
   );
 }

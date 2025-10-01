@@ -12,6 +12,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Toast } from "toastify-react-native";
 import ImageLogo from "../assets/images/icon-home.png";
 
 export default function Index() {
@@ -19,7 +20,6 @@ export default function Index() {
 
   useFocusEffect(() => {
     handleBiometricAuth();
-    console.log(12345);
   });
 
   const handleBiometricAuth = async () => {
@@ -27,15 +27,17 @@ export default function Index() {
     if (!isBiometricAvaliable) {
       {
         handleGoToMain();
-        return alert("Não tem biometria");
+        return Toast.success("Não tem biometria!");
       }
     }
 
     const saveBiometrics = await LocalAuthentication.isEnrolledAsync();
 
     if (!saveBiometrics) {
-      handleGoToMain();
-      return alert("Não tem biometria salva");
+      Toast.success("Não tem biometria salva");
+      setTimeout(() => {
+        handleGoToMain();
+      }, 1000);
     }
 
     const biometricAuth = await LocalAuthentication.authenticateAsync({

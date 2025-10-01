@@ -1,7 +1,7 @@
 import { Colors } from "@/src/constants/theme";
 import { Account, ModalRef } from "@/src/types/types";
+import { copyToClipboard } from "@/src/utils/copyToClipboard";
 import { Feather, MaterialIcons } from "@expo/vector-icons";
-import * as Clipboard from "expo-clipboard";
 import React, { useRef, useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { ModalSendToTrash } from "../../Modals/ModalSendoToTrash";
@@ -9,6 +9,7 @@ import { ModalSendToTrash } from "../../Modals/ModalSendoToTrash";
 type Props = {
   passwords: Account[];
 };
+
 export function PasswordsComponent({ passwords }: Props) {
   const [idsToShow, setidsToShow] = useState<string[]>([]);
   const [itemToDelete, setItemToDelete] = useState<Account>({
@@ -31,10 +32,6 @@ export function PasswordsComponent({ passwords }: Props) {
   const handleDelete = (item: Account) => {
     setItemToDelete(item);
     modalRef.current?.open();
-  };
-
-  const copyToClipboard = async (password: string) => {
-    await Clipboard.setStringAsync(password);
   };
 
   return (

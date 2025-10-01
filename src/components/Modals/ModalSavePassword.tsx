@@ -2,6 +2,7 @@ import { accountStorage } from "@/src/services/accountStorage";
 import { ModalRef } from "@/src/types/types";
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Toast } from "toastify-react-native";
 import { TextInputComponent } from "../TextInput";
 
 type Props = {
@@ -37,6 +38,7 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
       try {
         accountStorage.add(newPassword.account, newPassword.password);
         handleClose();
+        Toast.success("Senha salva com sucesso!");
       } catch (e: any) {
         alert(e.message);
       }
