@@ -6,13 +6,17 @@ class AccountStorage {
   private key = "accounts";
 
   getAll(): Account[] {
-    console.log(3333);
     return storage.get<Account[]>(this.key) ?? [];
   }
 
   add(account: string, password: string) {
     const accounts = this.getAll();
-    const newAccount: Account = { id: uuid.v4(), account, password };
+    const newAccount: Account = {
+      id: uuid.v4(),
+      account,
+      password,
+      isOntrash: false,
+    };
     storage.set(this.key, [...accounts, newAccount]);
   }
 
@@ -21,9 +25,15 @@ class AccountStorage {
     storage.set(this.key, accounts);
   }
 
-  update(id: string, newAccount: string, newPassword: string) {
+  sendToTrash(id: string) {
     const accounts = this.getAll().map((a) =>
-      a.id === id ? { ...a, account: newAccount, password: newPassword } : a
+      a.id === id ? { ...a, isOntrash: true } : a
+    );
+    storage.set(this.key, accounts);
+  }
+  restore(id: string) {
+    const accounts = this.getAll().map((a) =>
+      a.id === id ? { ...a, isOntrash: false } : a
     );
     storage.set(this.key, accounts);
   }

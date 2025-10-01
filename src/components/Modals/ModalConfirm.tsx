@@ -5,10 +5,12 @@ import { Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 type Props = {
   itemToDelete: Account;
+  onConfirm: (id: string) => void;
+  onSuccess: () => void;
 };
 
-export const ModalSendToTrash = forwardRef<ModalRef, Props>(
-  ({ itemToDelete }, ref) => {
+export const ModalConfirm = forwardRef<ModalRef, Props>(
+  ({ itemToDelete, onSuccess, onConfirm }, ref) => {
     const [visible, setVisible] = useState(false);
     useImperativeHandle(ref, () => ({
       open: () => setVisible(true),
@@ -18,6 +20,13 @@ export const ModalSendToTrash = forwardRef<ModalRef, Props>(
     const handleClose = () => {
       setVisible(false);
     };
+
+    const handleConfirm = () => {
+      onConfirm(itemToDelete.id);
+      onSuccess();
+      handleClose();
+    };
+
     return (
       <Modal
         visible={visible}
@@ -28,7 +37,7 @@ export const ModalSendToTrash = forwardRef<ModalRef, Props>(
         <View style={styles.modal}>
           <View style={styles.container}>
             <Text style={styles.textTitle}>
-              Deseja realmente apagar a senha{" "}
+              Deseja remover a senha{" "}
               <Text style={{ fontFamily: "QuickSand-Bold" }}>
                 {itemToDelete.account}{" "}
               </Text>
@@ -44,10 +53,10 @@ export const ModalSendToTrash = forwardRef<ModalRef, Props>(
               <TouchableOpacity
                 //disabled={buttonDisable}
                 style={[styles.buttonContent]}
-                // onPress={handleSave}
+                onPress={handleConfirm}
               >
                 <Text style={[styles.textButton, { color: "#fff" }]}>
-                  Salvar
+                  Remover
                 </Text>
               </TouchableOpacity>
             </View>

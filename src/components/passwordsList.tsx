@@ -1,21 +1,30 @@
 import { Colors } from "@/src/constants/theme";
 import { Account, ModalRef } from "@/src/types/types";
 import { copyToClipboard } from "@/src/utils/copyToClipboard";
-import { Feather, MaterialIcons } from "@expo/vector-icons";
+import CustomToast from "@/src/utils/toast";
+import {
+  Feather,
+  MaterialCommunityIcons,
+  MaterialIcons,
+} from "@expo/vector-icons";
 import React, { useRef, useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import { ModalSendToTrash } from "../../Modals/ModalSendoToTrash";
+import { accountStorage } from "../services/accountStorage";
+import { ModalConfirm } from "./Modals/ModalConfirm";
 
 type Props = {
   passwords: Account[];
+  onSuccess: () => void;
+  isTrash: boolean;
 };
 
-export function PasswordsComponent({ passwords }: Props) {
+export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
   const [idsToShow, setidsToShow] = useState<string[]>([]);
   const [itemToDelete, setItemToDelete] = useState<Account>({
     id: "",
     account: "",
     password: "",
+    isOntrash: false,
   });
   const modalRef = useRef<ModalRef>(null);
 
@@ -32,6 +41,18 @@ export function PasswordsComponent({ passwords }: Props) {
   const handleDelete = (item: Account) => {
     setItemToDelete(item);
     modalRef.current?.open();
+  };
+
+  const handleRestore = (id: string) => {
+    accountStorage.restore(id);
+    onSuccess();
+    CustomToast("success", "Senha restaurada com sucesso!");
+  };
+  const handleConfirm = (id: string) => {
+    if (isTrash) accountStorage.remove(id);
+    else accountStorage.sendToTrash(id);
+    onSuccess();
+    CustomToast("success", "Senha removida com sucesso!");
   };
 
   return (
@@ -66,13 +87,25 @@ export function PasswordsComponent({ passwords }: Props) {
                   width: "35%",
                 }}
               >
-                <TouchableOpacity onPress={() => handleShowPasswords(item.id)}>
-                  <MaterialIcons
-                    name={itemToShow ? "visibility-off" : "visibility"}
-                    color={"#fff"}
-                    size={24}
-                  />
-                </TouchableOpacity>
+                {isTrash ? (
+                  <TouchableOpacity onPress={() => handleRestore(item.id)}>
+                    <MaterialCommunityIcons
+                      name={"restore"}
+                      color={"#fff"}
+                      size={24}
+                    />
+                  </TouchableOpacity>
+                ) : (
+                  <TouchableOpacity
+                    onPress={() => handleShowPasswords(item.id)}
+                  >
+                    <MaterialIcons
+                      name={itemToShow ? "visibility-off" : "visibility"}
+                      color={"#fff"}
+                      size={24}
+                    />
+                  </TouchableOpacity>
+                )}
                 <TouchableOpacity
                   onPress={() => copyToClipboard(item.password)}
                 >
@@ -90,9 +123,13 @@ export function PasswordsComponent({ passwords }: Props) {
           </View>
         );
       })}
-      <Text>{JSON.stringify(idsToShow, null, 2)}</Text>
       {itemToDelete && (
-        <ModalSendToTrash ref={modalRef} itemToDelete={itemToDelete} />
+        <ModalConfirm
+          ref={modalRef}
+          itemToDelete={itemToDelete}
+          onSuccess={onSuccess}
+          onConfirm={handleConfirm}
+        />
       )}
     </View>
   );

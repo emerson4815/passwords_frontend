@@ -3,6 +3,6 @@ import CustomToast from "./toast";
 
 export const copyToClipboard = async (password: string) => {
   await Clipboard.setStringAsync(password);
-  CustomToast("success", "Senha copiada com sucesso!");
+  CustomToast("success", "Senha copiada para a área de transferência!");
   // ToastMessage("Senha copiada para a área de transferência!", "error");
 };

@@ -13,7 +13,7 @@ export function HomePage() {
   const renderScene = SceneMap({
     main: Main,
     passwords: () => <PasswordsList index={index} />,
-    trash: PasswordsDeleted,
+    trash: () => <PasswordsDeleted index={index} />,
   });
   const routes = [
     { key: "main", title: "Principal" },

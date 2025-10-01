@@ -5,6 +5,8 @@ import {
   NUMERICS,
 } from "@/src/constants/characters";
 import { CharacterType, GeneratedPassword, ModalRef } from "@/src/types/types";
+import { copyToClipboard } from "@/src/utils/copyToClipboard";
+import { MaterialIcons } from "@expo/vector-icons";
 import Slider from "@react-native-community/slider";
 import React, { useEffect, useRef, useState } from "react";
 import { Dimensions, Text, TouchableOpacity, View } from "react-native";
@@ -98,9 +100,21 @@ export function Main() {
         }}
       >
         <Text style={styles.textTitle}>Senha Gerada</Text>
-        <Text style={styles.passwordContainer}>
-          {genedatedPassword.password}
-        </Text>
+
+        <TouchableOpacity
+          style={styles.passwordContainer}
+          onPress={() => copyToClipboard(genedatedPassword.password)}
+        >
+          <Text style={styles.textPassword}>{genedatedPassword.password}</Text>
+          {genedatedPassword.password !== "" && (
+            <MaterialIcons
+              style={{ width: "10%" }}
+              name={"content-copy"}
+              color={"#fff"}
+              size={24}
+            />
+          )}
+        </TouchableOpacity>
       </View>
       <View
         style={{

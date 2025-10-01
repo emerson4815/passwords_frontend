@@ -11,12 +11,18 @@ export const styles = StyleSheet.create({
   },
   passwordContainer: {
     backgroundColor: Colors.background,
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
     width: "75%",
-    color: "white",
-    padding: 13,
     borderRadius: 7,
-    textAlign: "center",
     marginVertical: 17,
+  },
+  textPassword: {
+    width: "90%",
+    padding: 13,
+    color: "white",
+    textAlign: "center",
     fontFamily: "QuickSand-Semibold",
   },
   textSize: {

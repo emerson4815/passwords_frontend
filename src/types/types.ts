@@ -35,4 +35,5 @@ export interface Account {
   id: string;
   account: string;
   password: string;
+  isOntrash: boolean;
 }
