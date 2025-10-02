@@ -7,7 +7,13 @@ import {
   MaterialIcons,
 } from "@expo/vector-icons";
 import React, { useRef, useState } from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { Colors } from "../constants/theme";
 import { accountStorage } from "../services/accountStorage";
 import { ModalConfirm } from "./Modals/ModalConfirm";
@@ -55,90 +61,86 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
     CustomToast("success", "Senha removida com sucesso!");
   };
 
+  const renderItem = ({ item }: { item: Account }) => {
+    const itemToShow = idsToShow.includes(item.id);
+    return (
+      <View
+        style={[
+          styles.passwordItem,
+          { backgroundColor: isTrash ? "#801d1d" : Colors.background },
+        ]}
+        key={item.id}
+      >
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <TouchableOpacity
+            onPress={() => handleShowPasswords(item.id)}
+            style={{ width: "65%" }}
+          >
+            <Text style={styles.account}>
+              Conta:{" "}
+              <Text style={{ fontFamily: "QuickSand-Regular" }}>
+                {item.account}
+              </Text>
+            </Text>
+            <Text style={styles.password}>
+              Senha:{" "}
+              <Text style={{ fontFamily: "QuickSand-Regular" }}>
+                {itemToShow ? item.password : "*  *  *  *  *  *  *  *  *  *"}
+              </Text>
+            </Text>
+          </TouchableOpacity>
+          <View
+            style={{
+              flexDirection: "row",
+              gap: 5,
+              alignItems: "center",
+              justifyContent: "space-around",
+              width: "35%",
+            }}
+          >
+            {isTrash ? (
+              <TouchableOpacity onPress={() => handleRestore(item.id)}>
+                <MaterialCommunityIcons
+                  name={"restore"}
+                  color={"#fff"}
+                  size={24}
+                />
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity onPress={() => handleShowPasswords(item.id)}>
+                <MaterialIcons
+                  name={itemToShow ? "visibility-off" : "visibility"}
+                  color={"#fff"}
+                  size={24}
+                />
+              </TouchableOpacity>
+            )}
+            <TouchableOpacity onPress={() => copyToClipboard(item.password)}>
+              <MaterialIcons name={"content-copy"} color={"#fff"} size={24} />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => handleDelete(item)}>
+              <Feather name={"trash-2"} color={"#fff"} size={24} />
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    );
+  };
+
   return (
     <View>
-      {passwords.map((item) => {
-        const itemToShow = idsToShow.includes(item.id);
+      <FlatList
+        data={passwords}
+        renderItem={renderItem}
+        keyExtractor={(item) => item.id}
+      />
 
-        return (
-          <View
-            style={[
-              styles.passwordItem,
-              { backgroundColor: isTrash ? "#801d1d" : Colors.background },
-            ]}
-            key={item.id}
-          >
-            <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <TouchableOpacity
-                onPress={() => handleShowPasswords(item.id)}
-                style={{ width: "65%" }}
-              >
-                <Text style={styles.account}>
-                  Conta:{" "}
-                  <Text style={{ fontFamily: "QuickSand-Regular" }}>
-                    {item.account}
-                  </Text>
-                </Text>
-                <Text style={styles.password}>
-                  Senha:{" "}
-                  <Text style={{ fontFamily: "QuickSand-Regular" }}>
-                    {itemToShow
-                      ? item.password
-                      : "*  *  *  *  *  *  *  *  *  *"}
-                  </Text>
-                </Text>
-              </TouchableOpacity>
-              <View
-                style={{
-                  flexDirection: "row",
-                  gap: 5,
-                  alignItems: "center",
-                  justifyContent: "space-around",
-                  width: "35%",
-                }}
-              >
-                {isTrash ? (
-                  <TouchableOpacity onPress={() => handleRestore(item.id)}>
-                    <MaterialCommunityIcons
-                      name={"restore"}
-                      color={"#fff"}
-                      size={24}
-                    />
-                  </TouchableOpacity>
-                ) : (
-                  <TouchableOpacity
-                    onPress={() => handleShowPasswords(item.id)}
-                  >
-                    <MaterialIcons
-                      name={itemToShow ? "visibility-off" : "visibility"}
-                      color={"#fff"}
-                      size={24}
-                    />
-                  </TouchableOpacity>
-                )}
-                <TouchableOpacity
-                  onPress={() => copyToClipboard(item.password)}
-                >
-                  <MaterialIcons
-                    name={"content-copy"}
-                    color={"#fff"}
-                    size={24}
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => handleDelete(item)}>
-                  <Feather name={"trash-2"} color={"#fff"} size={24} />
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-        );
-      })}
       {itemToDelete && (
         <ModalConfirm
           ref={modalRef}

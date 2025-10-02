@@ -49,7 +49,7 @@ export default function Index() {
   };
 
   const handleGoToMain = () => {
-    router.push({
+    router.replace({
       pathname: "/home",
     });
   };
