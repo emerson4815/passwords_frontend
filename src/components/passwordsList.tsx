@@ -3,6 +3,7 @@ import { copyToClipboard } from "@/src/utils/copyToClipboard";
 import CustomToast from "@/src/utils/toast";
 import {
   Feather,
+  Fontisto,
   MaterialCommunityIcons,
   MaterialIcons,
 } from "@expo/vector-icons";
@@ -120,8 +121,8 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
               </TouchableOpacity>
             ) : (
               <TouchableOpacity onPress={() => handleShowPasswords(item.id)}>
-                <MaterialIcons
-                  name={itemToShow ? "visibility-off" : "visibility"}
+                <Fontisto
+                  name={itemToShow ? "locked" : "unlocked"}
                   color={"#fff"}
                   size={24}
                 />

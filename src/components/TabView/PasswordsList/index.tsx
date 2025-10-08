@@ -21,8 +21,8 @@ export function PasswordsList({ index }: Props) {
   };
 
   return (
-    <View style={{ flex: 1 }}>
-      <Text style={styles.textTitle}>Senhas Salvas</Text>
+    <View style={{ flex: 1, marginTop: 15 }}>
+      {/* <Text style={styles.textTitle}>Senhas Salvas</Text> */}
       {passwords.length === 0 ? (
         <View style={{ flex: 1, justifyContent: "center" }}>
           <Text style={styles.emptyText}>Nenhuma Senha Salva</Text>

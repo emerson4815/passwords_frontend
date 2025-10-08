@@ -21,8 +21,8 @@ export function PasswordsDeleted({ index }: Props) {
   };
 
   return (
-    <View style={{ flex: 1 }}>
-      <Text style={styles.textTitle}>Lixeira</Text>
+    <View style={{ flex: 1, paddingTop: 15 }}>
+      {/* <Text style={styles.textTitle}>Lixeira</Text> */}
       {passwords.length === 0 ? (
         <View style={{ flex: 1, justifyContent: "center" }}>
           <Text style={styles.emptyText}>Lixeira Vazia</Text>
