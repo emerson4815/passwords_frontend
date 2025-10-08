@@ -115,24 +115,24 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
               <TouchableOpacity onPress={() => handleRestore(item.id)}>
                 <MaterialCommunityIcons
                   name={"restore"}
-                  color={"#fff"}
+                  color={"#aaa"}
                   size={24}
                 />
               </TouchableOpacity>
             ) : (
               <TouchableOpacity onPress={() => handleShowPasswords(item.id)}>
                 <Fontisto
-                  name={itemToShow ? "locked" : "unlocked"}
-                  color={"#fff"}
+                  name={itemToShow ? "unlocked" : "locked"}
+                  color={itemToShow ? "#fff" : "#aaa"}
                   size={24}
                 />
               </TouchableOpacity>
             )}
             <TouchableOpacity onPress={() => copyToClipboard(item.password)}>
-              <MaterialIcons name={"content-copy"} color={"#fff"} size={24} />
+              <MaterialIcons name={"content-copy"} color={"#aaa"} size={24} />
             </TouchableOpacity>
             <TouchableOpacity onPress={() => handleDelete(item)}>
-              <Feather name={"trash-2"} color={"#fff"} size={24} />
+              <Feather name={"trash-2"} color={"#aaa"} size={24} />
             </TouchableOpacity>
           </View>
         </View>

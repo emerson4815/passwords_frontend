@@ -18,7 +18,7 @@ export default function Index() {
   const router = useRouter();
 
   useFocusEffect(() => {
-    //handleBiometricAuth();
+    handleBiometricAuth();
   });
 
   const handleBiometricAuth = async () => {
@@ -57,13 +57,15 @@ export default function Index() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
-        <StatusBar barStyle={"dark-content"} />
+        <StatusBar barStyle={"light-content"} />
         <View
           style={{
             justifyContent: "center",
             width: "100%",
           }}
-        ></View>
+        >
+          <Text style={styles.textTitle}>Gerenciador de Senhas</Text>
+        </View>
         <View style={{ alignItems: "center", flex: 1 }}>
           <Logo />
           <TouchableOpacity
@@ -81,9 +83,9 @@ export default function Index() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
+  container: { flex: 1, backgroundColor: Colors.background },
   content: {
-    //backgroundColor: Colors.background,
+    backgroundColor: Colors.background,
     flex: 0.5,
     justifyContent: "space-between",
     alignItems: "center",
@@ -93,7 +95,7 @@ const styles = StyleSheet.create({
     fontFamily: "QuickSand-Bold",
     fontSize: Dimensions.get("screen").width * 0.07,
     textAlign: "center",
-    //color: Colors.text,
+    color: Colors.text,
   },
   subTitle: {
     color: Colors.background,
