@@ -6,7 +6,7 @@ import {
   MaterialCommunityIcons,
   MaterialIcons,
 } from "@expo/vector-icons";
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   FlatList,
   StyleSheet,
@@ -14,6 +14,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Colors } from "../constants/theme";
 import { accountStorage } from "../services/accountStorage";
 import { ModalConfirm } from "./Modals/ModalConfirm";
@@ -25,6 +26,7 @@ type Props = {
 };
 
 export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
+  const insets = useSafeAreaInsets();
   const [idsToShow, setidsToShow] = useState<string[]>([]);
   const [itemToDelete, setItemToDelete] = useState<Account>({
     id: "",
@@ -33,6 +35,10 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
     isOntrash: false,
   });
   const modalRef = useRef<ModalRef>(null);
+
+  const sortedPasswords = useMemo(() => {
+    return [...passwords].sort((a, b) => a.account.localeCompare(b.account));
+  }, [passwords]);
 
   const handleShowPasswords = (id: string) => {
     const isVisible = idsToShow.includes(id);
@@ -134,11 +140,12 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
   };
 
   return (
-    <View>
+    <View style={{ flex: 1 }}>
       <FlatList
-        data={passwords}
+        data={sortedPasswords}
         renderItem={renderItem}
         keyExtractor={(item) => item.id}
+        contentContainerStyle={{ paddingBottom: insets.bottom }}
       />
 
       {itemToDelete && (
@@ -157,7 +164,7 @@ const styles = StyleSheet.create({
   passwordItem: {
     width: "95%",
     alignSelf: "center",
-    marginVertical: 5,
+    marginVertical: 1,
     borderRadius: 7,
   },
   account: {

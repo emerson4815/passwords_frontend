@@ -1,20 +1,36 @@
 import LottieView from "lottie-react-native";
-import React from "react";
-import { Dimensions, StyleSheet, Text, View } from "react-native";
+import React, { useState } from "react";
+import { Dimensions, Image, StyleSheet, Text, View } from "react-native";
 import locker from "../../assets/GIFS/locker.json";
+import Icon from "../../assets/images/icon.png";
 import { Colors } from "../constants/theme";
 
+const { width, height } = Dimensions.get("screen");
+
 export function Logo() {
+  const [showImg, setShowImg] = useState(false);
   return (
-    <View>
+    <View
+      style={{
+        width: width,
+        height: height * 0.2,
+        margin: 15,
+      }}
+    >
       <Text style={styles.title}>Gerenciador de Senhas</Text>
-      <LottieView
-        loop={true}
-        autoPlay={true}
-        duration={5000}
-        style={styles.logo}
-        source={locker}
-      />
+      {showImg ? (
+        <Image source={Icon} style={styles.image} />
+      ) : (
+        <LottieView
+          loop={false}
+          autoPlay={true}
+          duration={5000}
+          onAnimationFinish={() => setShowImg(true)}
+          style={styles.image}
+          // style={styles.logo}
+          source={locker}
+        />
+      )}
     </View>
   );
 }
@@ -26,8 +42,5 @@ const styles = StyleSheet.create({
     fontSize: 30,
     color: Colors.background,
   },
-  logo: {
-    resizeMode: "contain",
-    height: Dimensions.get("screen").height * 0.15,
-  },
+  image: { width: width * 0.3, height: "100%", alignSelf: "center" },
 });
