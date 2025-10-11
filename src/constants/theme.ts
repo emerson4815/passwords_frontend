@@ -12,7 +12,7 @@ export const Colors: Color = {
   background: "#222e49",
   tint: "#fff",
   icon: "#9BA1A6",
-  tabIconDefault: "#9BA1A6",
+  tabIconDefault: "#787c7f",
   tabIconSelected: "#fff",
 
   // dark: {

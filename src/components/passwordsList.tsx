@@ -138,6 +138,7 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
 
   return (
     <View style={{ flex: 1 }}>
+      <Text style={styles.text}>Quantidade de Senhas: {passwords.length}</Text>
       <FlatList
         data={sortedPasswords}
         renderItem={renderItem}
@@ -162,20 +163,27 @@ const styles = StyleSheet.create({
     width: "95%",
     alignSelf: "center",
     marginVertical: 3,
-    borderRadius: 7,
+    borderRadius: 5,
     backgroundColor: "#fff",
-    borderLeftWidth: 7,
+    borderLeftWidth: 5,
     borderLeftColor: "green",
-    paddingLeft: 3,
+    paddingVertical: 5,
+    paddingLeft: 7,
+  },
+  text: {
+    fontFamily: "QuickSand-Bold",
+    textAlign: "center",
+    marginVertical: 7,
+    color: "#333",
   },
   account: {
     //color: "#FFF",
-    padding: 5,
+    //padding: 5,
     fontFamily: "QuickSand-Bold",
   },
   password: {
     //color: "#FFF",
-    padding: 5,
+    //padding: 5,
     fontFamily: "QuickSand-Bold",
   },
 });
