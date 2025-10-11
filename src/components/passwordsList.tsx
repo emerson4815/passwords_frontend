@@ -16,7 +16,6 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Colors } from "../constants/theme";
 import { accountStorage } from "../services/accountStorage";
 import { ModalConfirm } from "./Modals/ModalConfirm";
 
@@ -74,7 +73,7 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
       <View
         style={[
           styles.passwordItem,
-          { backgroundColor: isTrash ? "#801d1d" : Colors.background },
+          { borderLeftColor: isTrash ? "red" : "orange" },
         ]}
         key={item.id}
       >
@@ -90,15 +89,12 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
             style={{ width: "65%" }}
           >
             <Text style={styles.account}>
-              Conta:{" "}
-              <Text style={{ fontFamily: "QuickSand-Regular" }}>
-                {item.account}
-              </Text>
+              Conta: <Text style={{ color: "#aaa" }}>{item.account}</Text>
             </Text>
             <Text style={styles.password}>
               Senha:{" "}
-              <Text style={{ fontFamily: "QuickSand-Regular" }}>
-                {itemToShow ? item.password : "*  *  *  *  *  *  *  *  *  *"}
+              <Text style={{ color: itemToShow ? "#000" : "#aaa" }}>
+                {itemToShow ? item.password : " *  *  *  *  *  *  *  *  *  *"}
               </Text>
             </Text>
           </TouchableOpacity>
@@ -123,7 +119,7 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
               <TouchableOpacity onPress={() => handleShowPasswords(item.id)}>
                 <Fontisto
                   name={itemToShow ? "unlocked" : "locked"}
-                  color={itemToShow ? "#fff" : "#aaa"}
+                  color={itemToShow ? "#000" : "#aaa"}
                   size={24}
                 />
               </TouchableOpacity>
@@ -165,16 +161,20 @@ const styles = StyleSheet.create({
   passwordItem: {
     width: "95%",
     alignSelf: "center",
-    marginVertical: 1,
+    marginVertical: 3,
     borderRadius: 7,
+    backgroundColor: "#fff",
+    borderLeftWidth: 7,
+    borderLeftColor: "green",
+    paddingLeft: 3,
   },
   account: {
-    color: "#FFF",
+    //color: "#FFF",
     padding: 5,
     fontFamily: "QuickSand-Bold",
   },
   password: {
-    color: "#FFF",
+    //color: "#FFF",
     padding: 5,
     fontFamily: "QuickSand-Bold",
   },
