@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
   text: {
     fontFamily: "QuickSand-Bold",
     textAlign: "center",
-    marginVertical: 7,
+    marginBottom: 7,
     color: "#333",
   },
   account: {
