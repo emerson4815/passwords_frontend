@@ -1,115 +1,15 @@
 import { Colors } from "@/src/constants/theme";
-import CustomToast from "@/src/utils/toast";
-import * as LocalAuthentication from "expo-local-authentication";
-import { useFocusEffect, useRouter } from "expo-router";
-
-import { Logo } from "@/src/components/Logo";
-import {
-  Dimensions,
-  StatusBar,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { LoginPage } from "@/src/pages/LoginPage";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
-  const router = useRouter();
-
-  useFocusEffect(() => {
-    handleBiometricAuth();
-  });
-
-  const handleBiometricAuth = async () => {
-    const isBiometricAvaliable = await LocalAuthentication.hasHardwareAsync();
-    if (!isBiometricAvaliable) {
-      {
-        CustomToast("info", "Não tem biometria salva!");
-        handleGoToMain();
-      }
-    }
-
-    const saveBiometrics = await LocalAuthentication.isEnrolledAsync();
-
-    if (!saveBiometrics) {
-      CustomToast("info", "Não tem biometria salva!");
-      handleGoToMain();
-    }
-
-    const biometricAuth = await LocalAuthentication.authenticateAsync({
-      promptMessage: "Desbloqueie o aparelho!",
-      cancelLabel: "Cancelar",
-      disableDeviceFallback: false,
-    });
-
-    if (biometricAuth.success) {
-      handleGoToMain();
-    }
-  };
-
-  const handleGoToMain = () => {
-    router.replace({
-      pathname: "/home",
-    });
-  };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <StatusBar barStyle={"light-content"} />
-        <View
-          style={{
-            justifyContent: "center",
-            width: "100%",
-          }}
-        >
-          <Text style={styles.textTitle}>Gerenciador de Senhas</Text>
-        </View>
-        <View style={{ alignItems: "center", flex: 1 }}>
-          <Logo />
-          <TouchableOpacity
-            onPress={handleBiometricAuth}
-            style={styles.buttonContainer}
-          >
-            <Text style={styles.subTitle}>
-              Para acessar, desbloqueie o aparelho!
-            </Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-    </SafeAreaView>
+    <SafeAreaProvider style={{ backgroundColor: Colors.background }}>
+      <SafeAreaView style={{ flex: 1 }}>
+        <LoginPage />
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
-  content: {
-    backgroundColor: Colors.background,
-    flex: 0.5,
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-
-  textTitle: {
-    fontFamily: "QuickSand-Bold",
-    fontSize: Dimensions.get("screen").width * 0.07,
-    textAlign: "center",
-    color: Colors.text,
-  },
-  subTitle: {
-    color: Colors.background,
-    //color: "#fff",
-    textAlign: "center",
-    fontFamily: "QuickSand-Semibold",
-    // width: "100%",
-  },
-  buttonContainer: {
-    backgroundColor: "#FFbf00",
-    padding: 15,
-    borderRadius: 7,
-    width: "100%",
-    paddingVertical: 15,
-    paddingHorizontal: 10,
-  },
-});
