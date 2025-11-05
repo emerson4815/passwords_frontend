@@ -1,4 +1,3 @@
-import { accountStorage } from "@/src/services/accountStorage";
 import { Account } from "@/src/types/types";
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -18,10 +17,7 @@ export function PasswordsList({ index }: Props) {
   }, [index]);
 
   const handleUpdateList = () => {
-    setLoading(true);
-    const list = accountStorage.getAll().filter((item) => !item.isOntrash);
-    setPasswords(list);
-    setLoading(false);
+
   };
 
   if (loading)

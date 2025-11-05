@@ -31,35 +31,6 @@ export function HomePage() {
         style={{ backgroundColor: Colors.background }}
         activeColor={Colors.tabIconSelected}
         inactiveColor={Colors.tabIconDefault}
-        // renderTabBarItem={({ route, onPress, navigationState }) => {
-        //   const isFocused =
-        //     navigationState.routes[navigationState.index].key === route.key;
-
-        //   return (
-        //     <TouchableOpacity
-        //       onPress={onPress}
-        //       style={{
-        //         flex: 1,
-        //         alignItems: "center",
-        //         justifyContent: "center",
-        //         paddingVertical: 10,
-        //         width: Dimensions.get("screen").width / 3,
-        //       }}
-        //     >
-        //       <Text
-        //         style={{
-        //           fontSize: 15,
-        //           fontFamily: "QuickSand-Bold",
-        //           color: isFocused
-        //             ? Colors.tabIconSelected
-        //             : Colors.tabIconDefault,
-        //         }}
-        //       >
-        //         {route.title}
-        //       </Text>
-        //     </TouchableOpacity>
-        //   );
-        // }}
       />
     );
   };

@@ -14,7 +14,6 @@ export function Logo() {
       style={{
         width: width,
         height: height * 0.2,
-        margin: 15,
       }}
     >
       <Text style={styles.title}>Gerenciador de Senhas</Text>

@@ -2,10 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Animated,
   StyleSheet,
-  Text,
   TextInput,
   TextInputProps,
-  View,
+  View
 } from "react-native";
 
 type Props = TextInputProps & {
@@ -52,9 +51,9 @@ export function TextInputComponent({ label, value, ...props }: Props) {
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
       />
-      {value === "" && (
+      {/* {value === "" && (
         <Text style={styles.textError}>Favor Preencher o campo</Text>
-      )}
+      )} */}
     </View>
   );
 }

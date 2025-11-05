@@ -16,7 +16,6 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { accountStorage } from "../services/accountStorage";
 import { ModalConfirm } from "./Modals/ModalConfirm";
 
 type Props = {
@@ -56,13 +55,12 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
   };
 
   const handleRestore = (id: string) => {
-    accountStorage.restore(id);
+
     onSuccess();
     CustomToast("success", "Senha restaurada com sucesso!");
   };
   const handleConfirm = (id: string) => {
-    if (isTrash) accountStorage.remove(id);
-    else accountStorage.sendToTrash(id);
+
     onSuccess();
     CustomToast("success", "Senha removida com sucesso!");
   };
