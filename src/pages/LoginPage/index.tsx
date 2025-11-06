@@ -1,5 +1,7 @@
+import { ButtonComponent } from "@/src/components/ButtonComponent";
 import { Logo } from "@/src/components/Logo";
 import { TextInputComponent } from "@/src/components/TextInput";
+import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
@@ -11,10 +13,10 @@ type Login = {
 export function LoginPage() {
   const [login, setLogin] = useState<Login>({ email: "", password: "" });
   const [key, setKey] = useState("");
+  const route = useRouter();
   return (
     <View style={styles.container}>
       <Logo />
-      <Text>{process.env.EXPO_PUBLIC_API_URL}</Text>
       <Text>{login.email}</Text>
       <View
         style={{
@@ -36,11 +38,20 @@ export function LoginPage() {
           onChangeText={(value) =>
             setLogin((prevState) => ({ ...prevState, password: value }))
           }
+          isPassword={true}
         />
         <TextInputComponent
           label="Chave Mestra"
           value={key}
           onChangeText={(value) => setKey(value)}
+        />
+        <ButtonComponent
+          label="Entrar"
+          onPress={() => route.push({ pathname: "/home" })}
+        />
+        <ButtonComponent
+          label="Criar Conta"
+          onPress={() => route.push({ pathname: "/home" })}
         />
       </View>
     </View>
