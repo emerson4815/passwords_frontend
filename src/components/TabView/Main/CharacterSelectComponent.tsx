@@ -4,6 +4,7 @@ import { Colors } from "@/src/constants/theme";
 import { CharacterType } from "@/src/types/types";
 import { MaterialIcons } from "@expo/vector-icons";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ButtonComponent } from "../../ButtonComponent";
 
 type Props = {
   characters: CharacterType[];
@@ -19,7 +20,7 @@ export function CharacterSelectComponent({
   generateAnother,
 }: Props) {
   return (
-    <View style={{ width: "100%" }}>
+    <View style={{ width: "100%", alignItems: "center" }}>
       {characters.map((item) => {
         const selecteds = characters.filter((item) => item.isSelected);
         const isLastSelected = selecteds.length == 1 && item.isSelected;
@@ -53,14 +54,10 @@ export function CharacterSelectComponent({
           </TouchableOpacity>
         );
       })}
-      <TouchableOpacity
-        onPress={handleGeneratePassword}
-        style={styles.buttonSubmit}
-      >
-        <Text style={styles.textSubmit}>
-          {generateAnother ? "Gerar Outra Senha" : "Gerar Senha"}
-        </Text>
-      </TouchableOpacity>
+      <View style={{ width: "50%", margin: 7 }}>
+
+        <ButtonComponent label={generateAnother ? "Gerar Outra Senha" : "Gerar Senha"} onPress={handleGeneratePassword} />
+      </View>
     </View>
   );
 }

@@ -1,3 +1,4 @@
+import { useLogout } from "@/hooks/useLogout";
 import {
   characterslist,
   ESPECIALS,
@@ -10,6 +11,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import Slider from "@react-native-community/slider";
 import React, { useEffect, useRef, useState } from "react";
 import { Dimensions, Text, TouchableOpacity, View } from "react-native";
+import { ButtonComponent } from "../../ButtonComponent";
 import { Logo } from "../../Logo";
 import { ModalSavePassword } from "../../Modals/ModalSavePassword";
 import { CharacterSelectComponent } from "./CharacterSelectComponent";
@@ -20,6 +22,7 @@ export function Main() {
   const [genedatedPassword, setGeneratedPassword] = useState<GeneratedPassword>(
     { length: 10, password: "" }
   );
+  const logout = useLogout();
   useEffect(() => {
     setGeneratedPassword({ length: 10, password: "" });
   }, []);
@@ -186,12 +189,10 @@ export function Main() {
           handleGeneratePassword={handleGeneratePassword}
           generateAnother={genedatedPassword.password !== ""}
         />
-        <TouchableOpacity
-          onPress={() => modalRef.current?.open()}
-          style={styles.buttonSubmit}
-        >
-          <Text style={styles.textSubmit}>Adicionar Senha</Text>
-        </TouchableOpacity>
+        <View style={{ width: "50%", gap: 7 }}>
+          <ButtonComponent label="Adicionar Senha" onPress={() => modalRef.current?.open()} />
+          <ButtonComponent label="Sair" onPress={logout} />
+        </View>
         <ModalSavePassword
           ref={modalRef}
           password={genedatedPassword.password}
