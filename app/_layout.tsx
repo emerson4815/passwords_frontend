@@ -1,3 +1,4 @@
+import { MasterKeyProvider } from "@/src/context/useMasterKeyContext";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { Dimensions } from "react-native";
@@ -16,7 +17,7 @@ export default function RootLayout() {
     "QuickSand-Bold": require("../src/fonts/Quicksand_Bold.ttf"),
   });
   if (!fontsLoaded) {
-    return null; // ou <AppLoading /> se quiser splash enquanto carrega
+    return null;
   }
   const toastConfig = {
     success: (props: any) => (
@@ -61,12 +62,14 @@ export default function RootLayout() {
   };
   return (
     <>
-      <Stack
-        screenOptions={{
-          headerShown: false,
-        }}
-      />
-      <Toast config={toastConfig} />
+      <MasterKeyProvider>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+          }}
+        />
+        <Toast config={toastConfig} />
+      </MasterKeyProvider>
     </>
   );
 }

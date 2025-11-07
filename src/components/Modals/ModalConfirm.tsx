@@ -12,6 +12,7 @@ type Props = {
 export const ModalConfirm = forwardRef<ModalRef, Props>(
   ({ itemToDelete, onSuccess, onConfirm }, ref) => {
     const [visible, setVisible] = useState(false);
+
     useImperativeHandle(ref, () => ({
       open: () => setVisible(true),
       close: () => setVisible(false),
