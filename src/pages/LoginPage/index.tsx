@@ -28,7 +28,7 @@ export function LoginPage() {
   const handleLogin = async () => {
     setLoading(true);
     try {
-      const res = await fetchData<string>("/login", {
+      const res = await fetchData<string>("/user/login", {
         method: "POST",
         body: { email: login.email, password: login.password },
       });

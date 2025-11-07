@@ -19,7 +19,18 @@ export const fetchData = async <T>(
       },
       body: options?.body ? JSON.stringify(options.body) : undefined,
     });
-    const data: ResponseApi<T> = await res.json();
+
+    const text = await res.text();
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}: ${text || "Erro desconhecido"}`);
+    }
+
+    if (!text) {
+      throw new Error("Resposta vazia do servidor");
+    }
+
+    const data: ResponseApi<T> = JSON.parse(text);
     return data.data;
   } catch (error: any) {
     console.log("Error - " + error.message);
