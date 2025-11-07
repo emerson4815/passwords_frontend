@@ -1,4 +1,4 @@
-import { MasterKeyProvider } from "@/src/context/useMasterKeyContext";
+import { MasterKeyProvider } from "@/src/context/useUserContext";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { Dimensions } from "react-native";

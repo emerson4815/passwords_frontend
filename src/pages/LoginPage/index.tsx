@@ -2,8 +2,10 @@ import { ButtonComponent } from "@/src/components/ButtonComponent";
 import { Logo } from "@/src/components/Logo";
 import { ModalCreateAccount } from "@/src/components/Modals/ModalCreateAccount";
 import { TextInputComponent } from "@/src/components/TextInput";
+import { useUserContext } from "@/src/context/useUserContext";
 import { fetchData } from "@/src/services/api";
 import { ModalRef } from "@/src/types/types";
+import toast from "@/src/utils/toast";
 import { useRouter } from "expo-router";
 import React, { useRef, useState } from "react";
 import { KeyboardAvoidingView, StyleSheet, Text, View } from "react-native";
@@ -20,20 +22,30 @@ const textMessage =
 
 export function LoginPage() {
   const [login, setLogin] = useState<Login>({ email: "", password: "" });
-  const [key, setKey] = useState("");
   const [loading, setLoading] = useState(false);
+  const { setToken, masterKey, setMasterKey } = useUserContext();
   const modalRef = useRef<ModalRef>(null);
   const route = useRouter();
 
   const handleLogin = async () => {
+    if (masterKey === "" || login.email === "" || login.password == "") {
+      toast("error", "Favor Preencher todos os campos!")
+      return;
+    }
     setLoading(true);
     try {
       const res = await fetchData<string>("/user/login", {
         method: "POST",
         body: { email: login.email, password: login.password },
       });
-      alert(res);
+      if (res.statusCode != 200) {
+        toast("error", res.message)
+        return;
+      }
+      setToken(res.data);
+      route.replace({ pathname: "/home" })
     } catch (error: any) {
+      setToken("");
     } finally {
       setLoading(false);
     }
@@ -70,8 +82,8 @@ export function LoginPage() {
         <TextInputComponent
           label="Chave Mestra"
           readOnly={loading}
-          value={key}
-          onChangeText={(value) => setKey(value)}
+          value={masterKey}
+          onChangeText={(value) => setMasterKey(value)}
         />
         <Text style={styles.textMessage}>{textMessage}</Text>
         <View style={{ gap: 7, marginVertical: 13 }}>

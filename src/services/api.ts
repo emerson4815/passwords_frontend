@@ -8,8 +8,9 @@ export const fetchData = async <T>(
     method?: string;
     body?: any;
     headers?: Record<string, string>;
+    onUnauthorized?: () => void;
   }
-): Promise<T> => {
+): Promise<ResponseApi<T>> => {
   try {
     const res = await fetch(URL_BASE + url, {
       method: options?.method || "GET",
@@ -23,6 +24,10 @@ export const fetchData = async <T>(
     const text = await res.text();
 
     if (!res.ok) {
+      if (res.status === 401 && options?.onUnauthorized) {
+        options.onUnauthorized();
+      }
+
       throw new Error(`HTTP ${res.status}: ${text || "Erro desconhecido"}`);
     }
 
@@ -31,9 +36,12 @@ export const fetchData = async <T>(
     }
 
     const data: ResponseApi<T> = JSON.parse(text);
-    return data.data;
+    console.log(URL_BASE + url)
+    console.log(JSON.stringify(data, null, 2))
+    return data;
   } catch (error: any) {
     console.log("Error - " + error.message);
+    console.log(URL_BASE + url)
     throw new Error("Error trying to get data from - " + URL_BASE + url);
   }
 };

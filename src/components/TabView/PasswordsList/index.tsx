@@ -1,4 +1,8 @@
+import { useUserContext } from "@/src/context/useUserContext";
+import { fetchData } from "@/src/services/api";
 import { Account } from "@/src/types/types";
+import toast from "@/src/utils/toast";
+import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { ActivityIndicatorComponent } from "../../ActivityIndicatorComponent";
@@ -11,12 +15,39 @@ type Props = {
 export function PasswordsList({ index }: Props) {
   const [passwords, setPasswords] = useState<Account[]>([]);
   const [loading, setLoading] = useState(true);
+  const { masterKey, token, setToken, setMasterKey } = useUserContext();
+  const [pageNumber, setPageNumber] = useState(1)
+
+  const router = useRouter();
 
   useEffect(() => {
     if (index == 1) handleUpdateList();
   }, [index]);
 
-  const handleUpdateList = () => {
+  const handleUpdateList = async () => {
+
+    setLoading(true);
+    try {
+      const res = await fetchData<Account[]>(`/Account/All?pageNumber=${pageNumber}`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`
+        },
+        onUnauthorized: () => {
+          setToken("");
+          setMasterKey("")
+          router.replace({ pathname: "/" })
+        }
+      });
+      if (res.statusCode != 200) {
+        toast("error", res.message)
+        return;
+      }
+      setPasswords(res.data);
+    } catch (error: any) {
+    } finally {
+      setLoading(false);
+    }
 
   };
 

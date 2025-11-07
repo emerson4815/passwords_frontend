@@ -43,7 +43,7 @@ export function Main() {
             chars += LOWERCASE.toUpperCase();
             guaranteed.push(
               LOWERCASE.toUpperCase()[
-                Math.floor(Math.random() * LOWERCASE.length)
+              Math.floor(Math.random() * LOWERCASE.length)
               ]
             );
             break;
@@ -101,7 +101,7 @@ export function Main() {
         }}
       >
         <Logo />
-        {}
+        { }
         <Text style={styles.textTitle}>Senha Gerada</Text>
 
         <TouchableOpacity
