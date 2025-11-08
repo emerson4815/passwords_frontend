@@ -16,7 +16,7 @@ export function PasswordsList({ index }: Props) {
   const [passwords, setPasswords] = useState<Account[]>([]);
   const [loading, setLoading] = useState(true);
   const { masterKey, token, setToken, setMasterKey } = useUserContext();
-  const [pageNumber, setPageNumber] = useState(1)
+  const [pageNumber, setPageNumber] = useState(1);
 
   const router = useRouter();
 
@@ -25,22 +25,25 @@ export function PasswordsList({ index }: Props) {
   }, [index]);
 
   const handleUpdateList = async () => {
-
     setLoading(true);
     try {
-      const res = await fetchData<Account[]>(`/Account/All?pageNumber=${pageNumber}`, {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`
-        },
-        onUnauthorized: () => {
-          setToken("");
-          setMasterKey("")
-          router.replace({ pathname: "/" })
+      const res = await fetchData<Account[]>(
+        `/Account/All?pageNumber=${pageNumber}`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          onUnauthorized: () => {
+            toast("info", "Sessão expirada");
+            setToken("");
+            setMasterKey("");
+            router.replace({ pathname: "/" });
+          },
         }
-      });
+      );
       if (res.statusCode != 200) {
-        toast("error", res.message)
+        toast("error", res.message);
         return;
       }
       setPasswords(res.data);
@@ -48,7 +51,6 @@ export function PasswordsList({ index }: Props) {
     } finally {
       setLoading(false);
     }
-
   };
 
   if (loading)
