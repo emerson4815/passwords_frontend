@@ -1,6 +1,6 @@
 import { useUserContext } from "@/src/context/useUserContext";
 import { ModalRef } from "@/src/types/types";
-import { encryptPassword } from "@/src/utils/passwordUtils";
+import { encrypt } from "@/src/utils/passwordUtils";
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { TextInputComponent } from "../TextInput";
@@ -35,8 +35,8 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
       close: () => setVisible(false),
     }));
 
-    const handleSave = () => {
-      const encrypted = encryptPassword(password, masterKey);
+    const handleSave = async () => {
+      const encrypted = await encrypt(password, masterKey);
       alert(encrypted);
     };
 
@@ -46,7 +46,7 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
         animationType="fade"
         transparent={true}
         onRequestClose={handleClose}
-        //statusBarTranslucent={true}
+      //statusBarTranslucent={true}
       >
         <View style={styles.modal}>
           <View style={styles.container}>
