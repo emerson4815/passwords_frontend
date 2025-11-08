@@ -1,6 +1,7 @@
 import { useUserContext } from "@/src/context/useUserContext";
 import { fetchData } from "@/src/services/api";
 import { Account } from "@/src/types/types";
+import { decrypt } from "@/src/utils/passwordUtils";
 import toast from "@/src/utils/toast";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
@@ -46,7 +47,24 @@ export function PasswordsList({ index }: Props) {
         toast("error", res.message);
         return;
       }
-      setPasswords(res.data);
+      const passwordsDecripted = res.data.map((item) => {
+        try {
+          const decryptedPassword = decrypt(item.passwordHash, masterKey);
+          if (!decryptedPassword)
+            toast("info", "Chave inválida!")
+          return {
+            ...item,
+            passwordHash: decryptedPassword || "***CHAVE INVÁLIDA***"
+          }
+        } catch (error: any) {
+          return {
+            ...item,
+            passwordHash: "***ERRO AO DESCRIPTOGRAFAR***",
+          };
+        }
+
+      })
+      setPasswords(passwordsDecripted);
     } catch (error: any) {
     } finally {
       setLoading(false);

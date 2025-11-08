@@ -33,8 +33,8 @@ export interface IStorage {
 
 export interface Account {
   id: string;
-  account: string;
-  password: string;
+  accountName: string;
+  passwordHash: string;
   isOntrash: boolean;
 }
 

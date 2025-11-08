@@ -29,14 +29,14 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
   const [idsToShow, setidsToShow] = useState<string[]>([]);
   const [itemToDelete, setItemToDelete] = useState<Account>({
     id: "",
-    account: "",
-    password: "",
+    accountName: "",
+    passwordHash: "",
     isOntrash: false,
   });
   const modalRef = useRef<ModalRef>(null);
 
   const sortedPasswords = useMemo(() => {
-    return [...passwords].sort((a, b) => a.account.localeCompare(b.account));
+    return [...passwords].sort((a, b) => a.accountName.localeCompare(b.accountName));
   }, [passwords]);
 
   const handleShowPasswords = (id: string) => {
@@ -87,12 +87,12 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
             style={{ width: "65%" }}
           >
             <Text style={styles.account}>
-              Conta: <Text style={{ color: "#aaa" }}>{item.account}</Text>
+              Conta: <Text style={{ color: "#aaa" }}>{item.accountName}</Text>
             </Text>
             <Text style={styles.password}>
               Senha:{" "}
               <Text style={{ color: itemToShow ? "#000" : "#aaa" }}>
-                {itemToShow ? item.password : " *  *  *  *  *  *  *  *  *  *"}
+                {itemToShow ? item.passwordHash : " *  *  *  *  *  *  *  *  *  *"}
               </Text>
             </Text>
           </TouchableOpacity>
@@ -122,7 +122,7 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
                 />
               </TouchableOpacity>
             )}
-            <TouchableOpacity onPress={() => copyToClipboard(item.password)}>
+            <TouchableOpacity onPress={() => copyToClipboard(item.passwordHash)}>
               <MaterialIcons name={"content-copy"} color={"#aaa"} size={24} />
             </TouchableOpacity>
             <TouchableOpacity onPress={() => handleDelete(item)}>

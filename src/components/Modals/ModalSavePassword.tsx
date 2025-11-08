@@ -1,6 +1,8 @@
 import { useUserContext } from "@/src/context/useUserContext";
+import { fetchData } from "@/src/services/api";
 import { ModalRef } from "@/src/types/types";
 import { encrypt } from "@/src/utils/passwordUtils";
+import toast from "@/src/utils/toast";
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { TextInputComponent } from "../TextInput";
@@ -11,12 +13,13 @@ type Props = {
 
 export const ModalSavePassword = forwardRef<ModalRef, Props>(
   ({ password }, ref) => {
-    const { masterKey } = useUserContext();
+    const { masterKey, token } = useUserContext();
     const [visible, setVisible] = useState(false);
     const [newPassword, setNewPassword] = useState({
       account: "",
       password: "",
     });
+    const [loading, setLoading] = useState(false);
 
     useEffect(() => {
       setNewPassword((prevState) => ({ ...prevState, password: password }));
@@ -36,8 +39,31 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
     }));
 
     const handleSave = async () => {
-      const encrypted = await encrypt(password, masterKey);
-      alert(encrypted);
+      try {
+        setLoading(true);
+        const encrypted = encrypt(newPassword.password, masterKey);
+        const res = await fetchData("/account", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          body: {
+            accountName: newPassword.account,
+            passwordHash: encrypted
+          }
+        });
+        if (res.statusCode != 200) {
+          toast("info", res.message)
+          return;
+        }
+        toast("success", "Senha salva com sucesso!")
+        handleClose();
+      } catch (error: any) {
+
+      } finally {
+        setLoading(false);
+      }
+
     };
 
     return (
