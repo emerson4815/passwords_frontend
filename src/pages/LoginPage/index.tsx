@@ -102,8 +102,4 @@ const styles = StyleSheet.create({
     paddingTop: "15%",
     // justifyContent: "center"
   },
-  textMessage: {
-    color: "#6d2d2d",
-    fontStyle: "italic",
-  },
 });
