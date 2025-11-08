@@ -1,4 +1,4 @@
-import { Account, ModalRef } from "@/src/types/types";
+import { Account, ModalRef, Pagination } from "@/src/types/types";
 import { copyToClipboard } from "@/src/utils/copyToClipboard";
 import CustomToast from "@/src/utils/toast";
 import {
@@ -17,14 +17,21 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ModalConfirm } from "./Modals/ModalConfirm";
+import { PaginationComponent } from "./Pagination";
 
 type Props = {
   passwords: Account[];
-  onSuccess: () => void;
+  onSuccess: (page: number) => Promise<void>;
   isTrash: boolean;
+  pagination: Pagination;
 };
 
-export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
+export function PasswordsComponent({
+  passwords,
+  onSuccess,
+  isTrash,
+  pagination,
+}: Props) {
   const insets = useSafeAreaInsets();
   const [idsToShow, setidsToShow] = useState<string[]>([]);
   const [itemToDelete, setItemToDelete] = useState<Account>({
@@ -36,7 +43,9 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
   const modalRef = useRef<ModalRef>(null);
 
   const sortedPasswords = useMemo(() => {
-    return [...passwords].sort((a, b) => a.accountName.localeCompare(b.accountName));
+    return [...passwords].sort((a, b) =>
+      a.accountName.localeCompare(b.accountName)
+    );
   }, [passwords]);
 
   const handleShowPasswords = (id: string) => {
@@ -55,13 +64,11 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
   };
 
   const handleRestore = (id: string) => {
-
-    onSuccess();
+    // onSuccess();
     CustomToast("success", "Senha restaurada com sucesso!");
   };
   const handleConfirm = (id: string) => {
-
-    onSuccess();
+    // onSuccess();
     CustomToast("success", "Senha removida com sucesso!");
   };
 
@@ -92,7 +99,9 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
             <Text style={styles.password}>
               Senha:{" "}
               <Text style={{ color: itemToShow ? "#000" : "#aaa" }}>
-                {itemToShow ? item.passwordHash : " *  *  *  *  *  *  *  *  *  *"}
+                {itemToShow
+                  ? item.passwordHash
+                  : " *  *  *  *  *  *  *  *  *  *"}
               </Text>
             </Text>
           </TouchableOpacity>
@@ -122,7 +131,9 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
                 />
               </TouchableOpacity>
             )}
-            <TouchableOpacity onPress={() => copyToClipboard(item.passwordHash)}>
+            <TouchableOpacity
+              onPress={() => copyToClipboard(item.passwordHash)}
+            >
               <MaterialIcons name={"content-copy"} color={"#aaa"} size={24} />
             </TouchableOpacity>
             <TouchableOpacity onPress={() => handleDelete(item)}>
@@ -143,12 +154,13 @@ export function PasswordsComponent({ passwords, onSuccess, isTrash }: Props) {
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingBottom: insets.bottom }}
       />
+      <PaginationComponent pagination={pagination} onSuccess={onSuccess} />
 
       {itemToDelete && (
         <ModalConfirm
           ref={modalRef}
           itemToDelete={itemToDelete}
-          onSuccess={onSuccess}
+          onSuccess={() => alert(2342)}
           onConfirm={handleConfirm}
         />
       )}

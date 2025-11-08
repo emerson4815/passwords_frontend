@@ -23,13 +23,15 @@ export function Main() {
   const [genedatedPassword, setGeneratedPassword] = useState<GeneratedPassword>(
     { length: 10, password: "" }
   );
-  const logout = useLogout();
-  useEffect(() => {
-    setGeneratedPassword({ length: 10, password: "" });
-  }, []);
 
   const modalRef = useRef<ModalRef>(null);
   const modalMasterKeyRef = useRef<ModalRef>(null);
+
+  const logout = useLogout();
+  useEffect(() => {
+    modalMasterKeyRef.current?.open();
+    setGeneratedPassword({ length: 10, password: "" });
+  }, []);
 
   const handleGeneratePassword = () => {
     let chars = "";

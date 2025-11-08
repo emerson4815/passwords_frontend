@@ -3,9 +3,16 @@ import { fetchData } from "@/src/services/api";
 import { ModalRef } from "@/src/types/types";
 import { encrypt } from "@/src/utils/passwordUtils";
 import toast from "@/src/utils/toast";
-import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { TextInputComponent } from "../TextInput";
+import { ModalLoading } from "./ModalLoading";
 
 type Props = {
   password: string;
@@ -19,7 +26,7 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
       account: "",
       password: "",
     });
-    const [loading, setLoading] = useState(false);
+    const modalLoadingRef = useRef<ModalRef>(null);
 
     useEffect(() => {
       setNewPassword((prevState) => ({ ...prevState, password: password }));
@@ -40,7 +47,7 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
 
     const handleSave = async () => {
       try {
-        setLoading(true);
+        modalLoadingRef.current?.open();
         const encrypted = encrypt(newPassword.password, masterKey);
         const res = await fetchData("/account", {
           method: "POST",
@@ -49,21 +56,20 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
           },
           body: {
             accountName: newPassword.account,
-            passwordHash: encrypted
-          }
+            passwordHash: encrypted,
+          },
         });
-        if (res.statusCode != 200) {
-          toast("info", res.message)
+        if (res.data.statusCode != 200) {
+          toast("info", res.data.message);
           return;
         }
-        toast("success", "Senha salva com sucesso!")
+        toast("success", "Senha salva com sucesso!");
         handleClose();
       } catch (error: any) {
-
+        alert(error.message);
       } finally {
-        setLoading(false);
+        modalLoadingRef.current?.close();
       }
-
     };
 
     return (
@@ -72,7 +78,7 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
         animationType="fade"
         transparent={true}
         onRequestClose={handleClose}
-      //statusBarTranslucent={true}
+        //statusBarTranslucent={true}
       >
         <View style={styles.modal}>
           <View style={styles.container}>
@@ -116,6 +122,7 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
             </View>
           </View>
         </View>
+        <ModalLoading ref={modalLoadingRef} />
       </Modal>
     );
   }

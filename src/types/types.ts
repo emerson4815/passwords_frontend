@@ -43,3 +43,10 @@ export interface ResponseApi<T> {
   message: string;
   data: T;
 }
+
+export interface Pagination {
+  totalItems: number;
+  pageNumber: number;
+  pageSize: number;
+  totalPages: number;
+}

@@ -10,7 +10,7 @@ export const fetchData = async <T>(
     headers?: Record<string, string>;
     onUnauthorized?: () => void;
   }
-): Promise<ResponseApi<T>> => {
+): Promise<{ data: ResponseApi<T>; headers: Headers }> => {
   try {
     const res = await fetch(URL_BASE + url, {
       method: options?.method || "GET",
@@ -36,12 +36,12 @@ export const fetchData = async <T>(
     }
 
     const data: ResponseApi<T> = JSON.parse(text);
-    console.log(URL_BASE + url)
-    console.log(JSON.stringify(data, null, 2))
-    return data;
+    console.log(URL_BASE + url);
+    console.log(JSON.stringify(data, null, 2));
+    return { data, headers: res.headers };
   } catch (error: any) {
     console.log("Error - " + error.message);
-    console.log(URL_BASE + url)
+    console.log(URL_BASE + url);
     throw new Error("Error trying to get data from - " + URL_BASE + url);
   }
 };

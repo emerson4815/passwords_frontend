@@ -1,4 +1,9 @@
+import { useUserContext } from "@/src/context/useUserContext";
+import { fetchData } from "@/src/services/api";
 import { Account } from "@/src/types/types";
+import { decrypt } from "@/src/utils/passwordUtils";
+import toast from "@/src/utils/toast";
+import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { ActivityIndicatorComponent } from "../../ActivityIndicatorComponent";
@@ -10,14 +15,61 @@ type Props = {
 
 export function PasswordsDeleted({ index }: Props) {
   const [passwords, setPasswords] = useState<Account[]>([]);
-  const [loading, setLoadig] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [pageNumber, setPageNumber] = useState(1);
+  const { token, setToken, masterKey, setMasterKey } = useUserContext();
+
+  const router = useRouter();
 
   useEffect(() => {
     if (index == 2) handleUpdateList();
   }, [index]);
 
-  const handleUpdateList = () => {
+  const handleUpdateList = async () => {
+    setLoading(true);
+    try {
+      const res = await fetchData<Account[]>(
+        `/Account/All?pageNumber=${pageNumber}`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          onUnauthorized: () => {
+            toast("info", "Sessão expirada");
+            setToken("");
+            setMasterKey("");
+            router.replace({ pathname: "/" });
+          },
+        }
+      );
+      if (res.data.statusCode != 200) {
+        toast("error", res.data.message);
+        return;
+      }
+      const passwordsDecripted = res.data.data
+        .filter((item) => item.isOntrash)
+        .map((item) => {
+          try {
+            const decryptedPassword = decrypt(item.passwordHash, masterKey);
+            if (!decryptedPassword) toast("info", "Chave inválida!");
+            return {
+              ...item,
+              passwordHash: decryptedPassword || "***CHAVE INVÁLIDA***",
+            };
+          } catch (error: any) {
+            return {
+              ...item,
+              passwordHash: "***ERRO AO DESCRIPTOGRAFAR***",
+            };
+          }
+        });
 
+      setPasswords(passwordsDecripted);
+    } catch (error: any) {
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (loading)

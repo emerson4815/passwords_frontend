@@ -37,11 +37,11 @@ export function LoginPage() {
         method: "POST",
         body: { email: login.email, password: login.password },
       });
-      if (res.statusCode != 200) {
-        toast("error", res.message);
+      if (res.data.statusCode != 200) {
+        toast("error", res.data.message);
         return;
       }
-      setToken(res.data);
+      setToken(res.data.data);
       route.replace({ pathname: "/home" });
     } catch (error: any) {
       setToken("");
