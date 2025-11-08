@@ -40,7 +40,7 @@ export const ModalConfirm = forwardRef<ModalRef, Props>(
             <Text style={styles.textTitle}>
               Deseja remover a senha{" "}
               <Text style={{ fontFamily: "QuickSand-Bold" }}>
-                {itemToDelete.account}{" "}
+                {itemToDelete.accountName}{" "}
               </Text>
               ?
             </Text>

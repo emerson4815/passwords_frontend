@@ -1,6 +1,7 @@
 import { ButtonComponent } from "@/src/components/ButtonComponent";
 import { Logo } from "@/src/components/Logo";
 import { ModalCreateAccount } from "@/src/components/Modals/ModalCreateAccount";
+import { ModalLoading } from "@/src/components/Modals/ModalLoading";
 import { TextInputComponent } from "@/src/components/TextInput";
 import { useUserContext } from "@/src/context/useUserContext";
 import { fetchData } from "@/src/services/api";
@@ -8,49 +9,48 @@ import { ModalRef } from "@/src/types/types";
 import toast from "@/src/utils/toast";
 import { useRouter } from "expo-router";
 import React, { useRef, useState } from "react";
-import { KeyboardAvoidingView, StyleSheet, Text, View } from "react-native";
+import { KeyboardAvoidingView, StyleSheet, View } from "react-native";
 
 type Login = {
   email: string;
   password: string;
 };
 
-const textMessage =
-  "***Essa senha mestre será para uso pessoal e solicitada sempre que " +
-  "for fazer o login, ela será usada para codificar as senha. Favor anotar ela, pois caso o usuário esqueça, " +
-  "não será possível recuperar as senhas.";
-
 export function LoginPage() {
-  const [login, setLogin] = useState<Login>({ email: "", password: "" });
-  const [loading, setLoading] = useState(false);
-  const { setToken, masterKey, setMasterKey } = useUserContext();
+  const [login, setLogin] = useState<Login>({
+    email: "emerson@email.com",
+    password: "12345678",
+  });
+  const { setToken } = useUserContext();
   const modalRef = useRef<ModalRef>(null);
+  const modalLoadingRef = useRef<ModalRef>(null);
   const route = useRouter();
 
   const handleLogin = async () => {
-    if (masterKey === "" || login.email === "" || login.password == "") {
-      toast("error", "Favor Preencher todos os campos!")
+    if (login.email === "" || login.password == "") {
+      toast("error", "Favor Preencher todos os campos!");
       return;
-    }
-    setLoading(true);
+    } //setLoading(true);
+    modalLoadingRef.current?.open();
     try {
       const res = await fetchData<string>("/user/login", {
         method: "POST",
         body: { email: login.email, password: login.password },
       });
       if (res.statusCode != 200) {
-        toast("error", res.message)
+        toast("error", res.message);
         return;
       }
       setToken(res.data);
-      route.replace({ pathname: "/home" })
+      route.replace({ pathname: "/home" });
     } catch (error: any) {
       setToken("");
     } finally {
-      setLoading(false);
+      modalLoadingRef.current?.close();
     }
     //route.push({ pathname: "/home" })
   };
+  //if (loading) return <Text>Carregando</Text>;
 
   return (
     <View style={styles.container}>
@@ -64,7 +64,6 @@ export function LoginPage() {
       >
         <TextInputComponent
           label="email"
-          readOnly={loading}
           value={login.email}
           onChangeText={(value) =>
             setLogin((prevState) => ({ ...prevState, email: value }))
@@ -72,29 +71,17 @@ export function LoginPage() {
         />
         <TextInputComponent
           label="senha"
-          readOnly={loading}
           value={login.password}
           onChangeText={(value) =>
             setLogin((prevState) => ({ ...prevState, password: value }))
           }
           isPassword={true}
         />
-        <TextInputComponent
-          label="Chave Mestra"
-          readOnly={loading}
-          value={masterKey}
-          onChangeText={(value) => setMasterKey(value)}
-        />
-        <Text style={styles.textMessage}>{textMessage}</Text>
+        {/* <Text style={styles.textMessage}>{textMessage}</Text> */}
         <View style={{ gap: 7, marginVertical: 13 }}>
-          <ButtonComponent
-            label="Entrar"
-            disabled={loading}
-            onPress={handleLogin}
-          />
+          <ButtonComponent label="Entrar" onPress={handleLogin} />
           <ButtonComponent
             label="Criar Conta"
-            disabled={loading}
             onPress={() => modalRef.current?.open()}
           />
         </View>
@@ -103,6 +90,7 @@ export function LoginPage() {
       <KeyboardAvoidingView>
         <ModalCreateAccount ref={modalRef} />
       </KeyboardAvoidingView>
+      <ModalLoading ref={modalLoadingRef} />
     </View>
   );
 }

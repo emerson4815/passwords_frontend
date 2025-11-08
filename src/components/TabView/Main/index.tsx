@@ -17,6 +17,11 @@ import { ModalSavePassword } from "../../Modals/ModalSavePassword";
 import { CharacterSelectComponent } from "./CharacterSelectComponent";
 import { styles } from "./styles";
 
+const textMessage =
+  "***Essa senha mestre será para uso pessoal e solicitada sempre que " +
+  "for fazer o login, ela será usada para codificar as senha. Favor anotar ela, pois caso o usuário esqueça, " +
+  "não será possível recuperar as senhas.";
+
 export function Main() {
   const [characters, setCharacters] = useState<CharacterType[]>(characterslist);
   const [genedatedPassword, setGeneratedPassword] = useState<GeneratedPassword>(
@@ -46,7 +51,7 @@ export function Main() {
             chars += LOWERCASE.toUpperCase();
             guaranteed.push(
               LOWERCASE.toUpperCase()[
-              Math.floor(Math.random() * LOWERCASE.length)
+                Math.floor(Math.random() * LOWERCASE.length)
               ]
             );
             break;
@@ -104,7 +109,7 @@ export function Main() {
         }}
       >
         <Logo />
-        { }
+        {}
         <Text style={styles.textTitle}>Senha Gerada</Text>
 
         <TouchableOpacity
@@ -190,7 +195,10 @@ export function Main() {
           generateAnother={genedatedPassword.password !== ""}
         />
         <View style={{ width: "50%", gap: 7 }}>
-          <ButtonComponent label="Adicionar Senha" onPress={() => modalRef.current?.open()} />
+          <ButtonComponent
+            label="Adicionar Senha"
+            onPress={() => modalRef.current?.open()}
+          />
           <ButtonComponent label="Sair" onPress={logout} />
         </View>
         <ModalSavePassword
