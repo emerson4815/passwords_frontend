@@ -35,7 +35,7 @@ export interface Account {
   id: string;
   accountName: string;
   passwordHash: string;
-  isOntrash: boolean;
+  isOnTrash: boolean;
 }
 
 export interface ResponseApi<T> {

@@ -1,6 +1,6 @@
 import { useUserContext } from "@/src/context/useUserContext";
 import { fetchData } from "@/src/services/api";
-import { Account } from "@/src/types/types";
+import { Account, Pagination } from "@/src/types/types";
 import { decrypt } from "@/src/utils/passwordUtils";
 import toast from "@/src/utils/toast";
 import { useRouter } from "expo-router";
@@ -16,20 +16,25 @@ type Props = {
 export function PasswordsDeleted({ index }: Props) {
   const [passwords, setPasswords] = useState<Account[]>([]);
   const [loading, setLoading] = useState(true);
-  const [pageNumber, setPageNumber] = useState(1);
   const { token, setToken, masterKey, setMasterKey } = useUserContext();
+  const [pagination, setPagination] = useState<Pagination>({
+    pageNumber: 1,
+    pageSize: 10,
+    totalItems: 1,
+    totalPages: 1,
+  });
 
   const router = useRouter();
 
   useEffect(() => {
-    if (index == 2) handleUpdateList();
+    if (index == 2) handleUpdateList(1);
   }, [index]);
 
-  const handleUpdateList = async () => {
+  const handleUpdateList = async (page: number) => {
     setLoading(true);
     try {
       const res = await fetchData<Account[]>(
-        `/Account/All?pageNumber=${pageNumber}`,
+        `/Account/All?pageNumber=${page}`,
         {
           method: "GET",
           headers: {
@@ -47,12 +52,23 @@ export function PasswordsDeleted({ index }: Props) {
         toast("error", res.data.message);
         return;
       }
+      const paginationHeader = res.headers.get("x-pagination");
+
+      if (paginationHeader) {
+        const paginationResponse = JSON.parse(paginationHeader);
+
+        setPagination({
+          pageNumber: paginationResponse.pageNumber,
+          pageSize: paginationResponse.pageSize,
+          totalItems: paginationResponse.totalItems,
+          totalPages: paginationResponse.totalPages,
+        });
+      }
       const passwordsDecripted = res.data.data
-        .filter((item) => item.isOntrash)
+        .filter((item) => item.isOnTrash)
         .map((item) => {
           try {
             const decryptedPassword = decrypt(item.passwordHash, masterKey);
-            if (!decryptedPassword) toast("info", "Chave inválida!");
             return {
               ...item,
               passwordHash: decryptedPassword || "***CHAVE INVÁLIDA***",
@@ -88,6 +104,7 @@ export function PasswordsDeleted({ index }: Props) {
           isTrash={true}
           passwords={passwords}
           onSuccess={handleUpdateList}
+          pagination={pagination}
         />
       )}
     </View>

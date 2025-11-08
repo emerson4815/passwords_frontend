@@ -65,11 +65,10 @@ export function PasswordsList({ index }: Props) {
         });
       }
       const passwordsDecripted = res.data.data
-        .filter((item) => !item.isOntrash)
+        .filter((item) => !item.isOnTrash)
         .map((item) => {
           try {
             const decryptedPassword = decrypt(item.passwordHash, masterKey);
-            if (!decryptedPassword) toast("info", "Chave inválida!");
             return {
               ...item,
               passwordHash: decryptedPassword || "***CHAVE INVÁLIDA***",

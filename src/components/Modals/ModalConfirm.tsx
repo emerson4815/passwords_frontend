@@ -5,12 +5,11 @@ import { Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 type Props = {
   itemToDelete: Account;
-  onConfirm: (id: string) => void;
   onSuccess: () => void;
 };
 
 export const ModalConfirm = forwardRef<ModalRef, Props>(
-  ({ itemToDelete, onSuccess, onConfirm }, ref) => {
+  ({ itemToDelete, onSuccess }, ref) => {
     const [visible, setVisible] = useState(false);
 
     useImperativeHandle(ref, () => ({
@@ -23,7 +22,6 @@ export const ModalConfirm = forwardRef<ModalRef, Props>(
     };
 
     const handleConfirm = () => {
-      onConfirm(itemToDelete.id);
       onSuccess();
       handleClose();
     };

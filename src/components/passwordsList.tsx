@@ -1,6 +1,6 @@
 import { Account, ModalRef, Pagination } from "@/src/types/types";
 import { copyToClipboard } from "@/src/utils/copyToClipboard";
-import CustomToast from "@/src/utils/toast";
+import { default as CustomToast, default as toast } from "@/src/utils/toast";
 import {
   Feather,
   Fontisto,
@@ -16,7 +16,10 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useUserContext } from "../context/useUserContext";
+import { fetchData } from "../services/api";
 import { ModalConfirm } from "./Modals/ModalConfirm";
+import { ModalLoading } from "./Modals/ModalLoading";
 import { PaginationComponent } from "./Pagination";
 
 type Props = {
@@ -33,14 +36,16 @@ export function PasswordsComponent({
   pagination,
 }: Props) {
   const insets = useSafeAreaInsets();
+  const { masterKey, setMasterKey, token, setToken } = useUserContext();
   const [idsToShow, setidsToShow] = useState<string[]>([]);
   const [itemToDelete, setItemToDelete] = useState<Account>({
     id: "",
     accountName: "",
     passwordHash: "",
-    isOntrash: false,
+    isOnTrash: false,
   });
   const modalRef = useRef<ModalRef>(null);
+  const modalLoadingRef = useRef<ModalRef>(null);
 
   const sortedPasswords = useMemo(() => {
     return [...passwords].sort((a, b) =>
@@ -63,13 +68,76 @@ export function PasswordsComponent({
     modalRef.current?.open();
   };
 
-  const handleRestore = (id: string) => {
+  const handleRestore = async (id: string) => {
     // onSuccess();
-    CustomToast("success", "Senha restaurada com sucesso!");
+    modalLoadingRef.current?.open();
+    await fetchData(`/account/${id}`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: {
+        isOnTrash: false,
+      },
+    })
+      .then((res) => {
+        toast("Success", "Senha restaurada com sucesso");
+        CustomToast("success", "Senha restaurada com sucesso!");
+        onSuccess(pagination.pageNumber);
+      })
+      .catch((error: any) => {
+        console.log(error.message);
+        toast("error", "Tente novamente mais tarde" + error.message);
+      })
+      .finally(() => modalLoadingRef.current?.close());
   };
-  const handleConfirm = (id: string) => {
+  const handleConfirm = async () => {
+    if (itemToDelete.isOnTrash) {
+      modalLoadingRef.current?.open();
+      await fetchData(`/account/${itemToDelete.id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+        .then((res) => {
+          toast("success", "Senha apagada com sucesso!");
+          onSuccess(pagination.pageNumber);
+        })
+        .catch((error: any) => {
+          toast(
+            "error",
+            "Houve um problema, tente novamente mais tarde!" + error.message
+          );
+        })
+        .finally(() => modalLoadingRef.current?.close());
+    } else {
+      try {
+        modalLoadingRef.current?.open();
+        const res = await fetchData(`/account/${itemToDelete.id}`, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          body: {
+            isOnTrash: true,
+          },
+        });
+        if (res.data.statusCode != 200) {
+          toast("info", res.data.message);
+          return;
+        }
+        toast("success", "Senha removida com sucesso!");
+        onSuccess(pagination.pageNumber);
+      } catch (error: any) {
+        toast("info", "Houve um erro, tente novamente mais tarde!");
+        console.error(error.message);
+      } finally {
+        modalLoadingRef.current?.close();
+      }
+    }
     // onSuccess();
-    CustomToast("success", "Senha removida com sucesso!");
+    // CustomToast("success", "Senha removida com sucesso!");
   };
 
   const renderItem = ({ item }: { item: Account }) => {
@@ -160,10 +228,10 @@ export function PasswordsComponent({
         <ModalConfirm
           ref={modalRef}
           itemToDelete={itemToDelete}
-          onSuccess={() => alert(2342)}
-          onConfirm={handleConfirm}
+          onSuccess={handleConfirm}
         />
       )}
+      <ModalLoading ref={modalLoadingRef} />
     </View>
   );
 }
