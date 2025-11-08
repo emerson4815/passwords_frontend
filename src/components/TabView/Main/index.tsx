@@ -13,14 +13,10 @@ import React, { useEffect, useRef, useState } from "react";
 import { Dimensions, Text, TouchableOpacity, View } from "react-native";
 import { ButtonComponent } from "../../ButtonComponent";
 import { Logo } from "../../Logo";
+import { ModalMasterKey } from "../../Modals/ModalMasterKey";
 import { ModalSavePassword } from "../../Modals/ModalSavePassword";
 import { CharacterSelectComponent } from "./CharacterSelectComponent";
 import { styles } from "./styles";
-
-const textMessage =
-  "***Essa senha mestre será para uso pessoal e solicitada sempre que " +
-  "for fazer o login, ela será usada para codificar as senha. Favor anotar ela, pois caso o usuário esqueça, " +
-  "não será possível recuperar as senhas.";
 
 export function Main() {
   const [characters, setCharacters] = useState<CharacterType[]>(characterslist);
@@ -33,6 +29,7 @@ export function Main() {
   }, []);
 
   const modalRef = useRef<ModalRef>(null);
+  const modalMasterKeyRef = useRef<ModalRef>(null);
 
   const handleGeneratePassword = () => {
     let chars = "";
@@ -199,12 +196,17 @@ export function Main() {
             label="Adicionar Senha"
             onPress={() => modalRef.current?.open()}
           />
+          <ButtonComponent
+            label="Chave Mestre"
+            onPress={() => modalMasterKeyRef.current?.open()}
+          />
           <ButtonComponent label="Sair" onPress={logout} />
         </View>
         <ModalSavePassword
           ref={modalRef}
           password={genedatedPassword.password}
         />
+        <ModalMasterKey ref={modalMasterKeyRef} />
       </View>
     </View>
   );
