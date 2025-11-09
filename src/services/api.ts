@@ -37,7 +37,6 @@ export const fetchData = async <T>(
 
     const data: ResponseApi<T> = JSON.parse(text);
     console.log(URL_BASE + url);
-    console.log(JSON.stringify(data, null, 2));
     return { data, headers: res.headers };
   } catch (error: any) {
     console.log("Error - " + error.message);

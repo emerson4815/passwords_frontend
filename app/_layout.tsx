@@ -1,8 +1,11 @@
-import { MasterKeyProvider } from "@/src/context/useUserContext";
+// eslint-disable-next-line import/no-unassigned-import
+import "react-native-get-random-values";
+
+import { UserProvider } from "@/src/context/useUserContext";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { Dimensions } from "react-native";
-import 'react-native-get-random-values';
+import "react-native-get-random-values";
 import Toast, {
   ErrorToast,
   InfoToast,
@@ -63,14 +66,14 @@ export default function RootLayout() {
   };
   return (
     <>
-      <MasterKeyProvider>
+      <UserProvider>
         <Stack
           screenOptions={{
             headerShown: false,
           }}
         />
         <Toast config={toastConfig} />
-      </MasterKeyProvider>
+      </UserProvider>
     </>
   );
 }

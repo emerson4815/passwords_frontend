@@ -25,12 +25,6 @@ export interface ModalRef {
   close: () => void;
 }
 
-export interface IStorage {
-  set<T>(key: string, value: T): void;
-  get<T>(key: string): T | null;
-  remove(key: string): void;
-}
-
 export interface Account {
   id: string;
   accountName: string;

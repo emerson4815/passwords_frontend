@@ -1,5 +1,4 @@
 import { Main } from "@/src/components/TabView/Main";
-import { PasswordsDeleted } from "@/src/components/TabView/PasswordsDeleted";
 import { PasswordsList } from "@/src/components/TabView/PasswordsList";
 import { Colors } from "@/src/constants/theme";
 import React from "react";
@@ -13,12 +12,12 @@ export function HomePage() {
   const renderScene = SceneMap({
     main: Main,
     passwords: () => <PasswordsList index={index} />,
-    trash: () => <PasswordsDeleted index={index} />,
+    //  trash: () => <PasswordsDeleted index={index} />,
   });
   const routes = [
     { key: "main", title: "Principal" },
     { key: "passwords", title: "Senhas Salvas" },
-    { key: "trash", title: "Lixeira", teste: 32 },
+    //{ key: "trash", title: "Lixeira", teste: 32 },
   ];
 
   const renderTabBar = (props: any) => {
