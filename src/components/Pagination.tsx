@@ -44,7 +44,7 @@ export function PaginationComponent({ onSuccess, pagination }: Props) {
         >
           <Feather name="chevron-left" size={30} />
         </TouchableOpacity>
-        <Text style={{ fontSize: 20, fontWeight: "bold" }}>
+        <Text style={{ fontSize: 17, fontWeight: "bold" }}>
           {pagination.pageNumber}
         </Text>
         <TouchableOpacity

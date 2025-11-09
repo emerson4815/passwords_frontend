@@ -1,6 +1,6 @@
 import { ResponseApi } from "../types/types";
 
-const URL_BASE = "https://passwordsbackend-production.up.railway.app/v1/api";
+const URL_BASE = process.env.EXPO_PUBLIC_API_URL;
 
 export const fetchData = async <T>(
   url: string,
@@ -8,7 +8,6 @@ export const fetchData = async <T>(
     method?: string;
     body?: any;
     headers?: Record<string, string>;
-    onUnauthorized?: () => void;
   }
 ): Promise<{ data: ResponseApi<T>; headers: Headers }> => {
   try {
@@ -24,10 +23,6 @@ export const fetchData = async <T>(
     const text = await res.text();
 
     if (!res.ok) {
-      if (res.status === 401 && options?.onUnauthorized) {
-        options.onUnauthorized();
-      }
-
       throw new Error(`HTTP ${res.status}: ${text || "Erro desconhecido"}`);
     }
 

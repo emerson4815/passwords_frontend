@@ -1,3 +1,4 @@
+import { useAuthWatcher } from "@/hooks/useAuthWatch";
 import { Main } from "@/src/components/TabView/Main";
 import { PasswordsList } from "@/src/components/TabView/PasswordsList";
 import { Colors } from "@/src/constants/theme";
@@ -6,6 +7,7 @@ import { useWindowDimensions } from "react-native";
 import { SceneMap, TabBar, TabView } from "react-native-tab-view";
 
 export function HomePage() {
+  useAuthWatcher();
   const layout = useWindowDimensions();
   const [index, setIndex] = React.useState(0);
 
