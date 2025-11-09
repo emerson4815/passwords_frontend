@@ -18,8 +18,8 @@ type Login = {
 
 export function LoginPage() {
   const [login, setLogin] = useState<Login>({
-    email: "emerson@email.com",
-    password: "12345678",
+    email: "",
+    password: "",
   });
   const { setToken } = useUserContext();
   const modalRef = useRef<ModalRef>(null);

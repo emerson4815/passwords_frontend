@@ -1,5 +1,12 @@
+import { fetchData } from "@/src/services/api";
 import { ModalRef } from "@/src/types/types";
-import React, { forwardRef, useImperativeHandle, useState } from "react";
+import toast from "@/src/utils/toast";
+import React, {
+  forwardRef,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 import {
   KeyboardAvoidingView,
   Modal,
@@ -9,6 +16,7 @@ import {
 } from "react-native";
 import { ButtonComponent } from "../ButtonComponent";
 import { TextInputComponent } from "../TextInput";
+import { ModalLoading } from "./ModalLoading";
 
 const emptyUser = {
   email: "",
@@ -17,7 +25,7 @@ const emptyUser = {
 };
 
 const createAccountInfo =
-  "***Sua conta será criada agora. Em seguida, ao fazer login pela primeira vez, " +
+  "***Sua conta será criada agora. Sempre que fizer o login, " +
   "você precisará definir uma *senha mestra* e sempre que for entrar, digitar a mesma senha mestre.\n\n " +
   "Ela será usada para proteger e criptografar todas as senhas que você salvar no aplicativo. " +
   "Essa senha é pessoal e não pode ser recuperada pelo sistema, nem mesmo pelos administradores. " +
@@ -32,13 +40,32 @@ export const ModalCreateAccount = forwardRef<ModalRef>((_props, ref) => {
     close: () => setVisible(false),
   }));
 
+  const modalRef = useRef<ModalRef>(null);
+
   const handleClose = () => {
     setVisible(false);
     setNewUser(emptyUser);
   };
 
-  const handleCreate = () => {
-    handleClose();
+  const handleCreate = async () => {
+    modalRef.current?.open();
+    await fetchData("/user/create", {
+      method: "POST",
+      body: {
+        email: newUser.email,
+        userName: newUser.userName,
+        password: newUser.password,
+      },
+    })
+      .then((res) => {
+        toast("success", res.data.message);
+        if (res.data.statusCode === 200) handleClose();
+      })
+      .catch((error: any) => {
+        toast("error", "Erro ao criar conta, tente novamente mais tarde");
+        console.error(error.message);
+      })
+      .finally(() => modalRef.current?.close());
   };
 
   return (
@@ -91,7 +118,7 @@ export const ModalCreateAccount = forwardRef<ModalRef>((_props, ref) => {
             />
             <ButtonComponent
               label="Criar Conta"
-              onPress={handleClose}
+              onPress={handleCreate}
               disabled={
                 newUser.email == "" ||
                 newUser.password == "" ||
@@ -101,6 +128,7 @@ export const ModalCreateAccount = forwardRef<ModalRef>((_props, ref) => {
           </View>
         </View>
       </KeyboardAvoidingView>
+      <ModalLoading ref={modalRef} />
     </Modal>
   );
 });
