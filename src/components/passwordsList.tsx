@@ -7,7 +7,6 @@ import {
   MaterialCommunityIcons,
   MaterialIcons,
 } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
 import React, { useMemo, useRef, useState } from "react";
 import {
   FlatList,
@@ -37,7 +36,7 @@ export function PasswordsComponent({
   pagination,
 }: Props) {
   const insets = useSafeAreaInsets();
-  const { masterKey, setMasterKey, token, setToken } = useUserContext();
+  const { token } = useUserContext();
   const [idsToShow, setidsToShow] = useState<string[]>([]);
   const [itemToDelete, setItemToDelete] = useState<Account>({
     id: "",
@@ -47,7 +46,6 @@ export function PasswordsComponent({
   });
   const modalRef = useRef<ModalRef>(null);
   const modalLoadingRef = useRef<ModalRef>(null);
-  const router = useRouter();
 
   const sortedPasswords = useMemo(() => {
     return [...passwords].sort((a, b) =>
@@ -80,12 +78,6 @@ export function PasswordsComponent({
       },
       body: {
         isOnTrash: false,
-      },
-      onUnauthorized: () => {
-        toast("info", "Sessão expirada");
-        setToken("");
-        setMasterKey("");
-        router.replace({ pathname: "/" });
       },
     })
       .then((res) => {

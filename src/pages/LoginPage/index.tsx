@@ -35,14 +35,16 @@ export function LoginPage() {
   const route = useRouter();
 
   useEffect(() => {
-    setLogin({ email: userLogin.email, password: userLogin.password });
-  }, []);
+    if (userLogin.email || userLogin.password) {
+      setLogin({ email: userLogin.email, password: userLogin.password });
+    }
+  }, [userLogin]);
 
   const handleLogin = async () => {
     if (login.email === "" || login.password == "") {
       toast("error", "Favor Preencher todos os campos!");
       return;
-    } //setLoading(true);
+    }
     modalLoadingRef.current?.open();
 
     try {
@@ -66,9 +68,7 @@ export function LoginPage() {
     } finally {
       modalLoadingRef.current?.close();
     }
-    //route.push({ pathname: "/home" })
   };
-  //if (loading) return <Text>Carregando</Text>;
 
   return (
     <View style={styles.container}>
@@ -103,7 +103,9 @@ export function LoginPage() {
             gap: 7,
             alignItems: "center",
           }}
-          onPress={() => setSavePassword(!savePassword)}
+          onPress={() => {
+            setSavePassword(!savePassword);
+          }}
         >
           <Feather name={savePassword ? "check-square" : "square"} size={17} />
           <Text style={{ fontFamily: "QuickSand-Bold" }}>Salvar Senha</Text>

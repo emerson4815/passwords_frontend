@@ -53,7 +53,7 @@ export const ModalMasterKey = forwardRef<ModalRef>((_props, ref) => {
               fontSize: 17,
             }}
           >
-            Editar Chave Mestre
+            Configurar Chave Mestre
           </Text>
           <TextInputComponent
             value={newMasterKey}

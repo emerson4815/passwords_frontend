@@ -3,7 +3,6 @@ import { fetchData } from "@/src/services/api";
 import { Account, Pagination } from "@/src/types/types";
 import { decrypt } from "@/src/utils/passwordUtils";
 import toast from "@/src/utils/toast";
-import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { ActivityIndicatorComponent } from "../../ActivityIndicatorComponent";
@@ -16,16 +15,13 @@ type Props = {
 export function PasswordsList({ index }: Props) {
   const [passwords, setPasswords] = useState<Account[]>([]);
   const [loading, setLoading] = useState(true);
-  const { masterKey, token, setToken, setMasterKey } = useUserContext();
+  const { masterKey, token } = useUserContext();
   const [pagination, setPagination] = useState<Pagination>({
     pageNumber: 1,
     pageSize: 10,
     totalItems: 1,
     totalPages: 1,
   });
-
-  const router = useRouter();
-
   useEffect(() => {
     if (index == 1) handleUpdateList(1);
   }, [index]);
@@ -39,12 +35,6 @@ export function PasswordsList({ index }: Props) {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
-          },
-          onUnauthorized: () => {
-            toast("info", "Sessão expirada");
-            setToken("");
-            setMasterKey("");
-            router.replace({ pathname: "/" });
           },
         }
       );
