@@ -7,6 +7,7 @@ import {
   MaterialCommunityIcons,
   MaterialIcons,
 } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import React, { useMemo, useRef, useState } from "react";
 import {
   FlatList,
@@ -46,6 +47,7 @@ export function PasswordsComponent({
   });
   const modalRef = useRef<ModalRef>(null);
   const modalLoadingRef = useRef<ModalRef>(null);
+  const router = useRouter();
 
   const sortedPasswords = useMemo(() => {
     return [...passwords].sort((a, b) =>
@@ -79,6 +81,12 @@ export function PasswordsComponent({
       body: {
         isOnTrash: false,
       },
+      onUnauthorized: () => {
+        toast("info", "Sessão expirada");
+        setToken("");
+        setMasterKey("");
+        router.replace({ pathname: "/" });
+      },
     })
       .then((res) => {
         toast("Success", "Senha restaurada com sucesso");
@@ -86,56 +94,30 @@ export function PasswordsComponent({
         onSuccess(pagination.pageNumber);
       })
       .catch((error: any) => {
-        console.log(error.message);
-        toast("error", "Tente novamente mais tarde" + error.message);
+        console.error(error.message);
+        toast("error", "Houve um erro. Tente novamente mais tarde");
       })
       .finally(() => modalLoadingRef.current?.close());
   };
   const handleConfirm = async () => {
-    if (itemToDelete.isOnTrash) {
-      modalLoadingRef.current?.open();
-      await fetchData(`/account/${itemToDelete.id}`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      })
-        .then((res) => {
-          toast("success", "Senha apagada com sucesso!");
-          onSuccess(pagination.pageNumber);
-        })
-        .catch((error: any) => {
-          toast(
-            "error",
-            "Houve um problema, tente novamente mais tarde!" + error.message
-          );
-        })
-        .finally(() => modalLoadingRef.current?.close());
-    } else {
-      try {
-        modalLoadingRef.current?.open();
-        const res = await fetchData(`/account/${itemToDelete.id}`, {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-          body: {
-            isOnTrash: true,
-          },
-        });
-        if (res.data.statusCode != 200) {
-          toast("info", res.data.message);
-          return;
-        }
-        toast("success", "Senha removida com sucesso!");
+    modalLoadingRef.current?.open();
+    await fetchData(`/account/${itemToDelete.id}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((res) => {
+        toast("success", "Senha apagada com sucesso!");
         onSuccess(pagination.pageNumber);
-      } catch (error: any) {
-        toast("info", "Houve um erro, tente novamente mais tarde!");
-        console.error(error.message);
-      } finally {
-        modalLoadingRef.current?.close();
-      }
-    }
+      })
+      .catch((error: any) => {
+        toast(
+          "error",
+          "Houve um problema, tente novamente mais tarde!" + error.message
+        );
+      })
+      .finally(() => modalLoadingRef.current?.close());
     // onSuccess();
     // CustomToast("success", "Senha removida com sucesso!");
   };
@@ -215,7 +197,9 @@ export function PasswordsComponent({
 
   return (
     <View style={{ flex: 1 }}>
-      <Text style={styles.text}>Quantidade de Senhas: {passwords.length}</Text>
+      <Text style={styles.text}>
+        Quantidade de Senhas: {pagination.totalItems}
+      </Text>
       <FlatList
         data={sortedPasswords}
         renderItem={renderItem}

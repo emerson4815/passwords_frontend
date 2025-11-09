@@ -3,6 +3,7 @@ import { fetchData } from "@/src/services/api";
 import { ModalRef } from "@/src/types/types";
 import { encrypt } from "@/src/utils/passwordUtils";
 import toast from "@/src/utils/toast";
+import { useRouter } from "expo-router";
 import {
   forwardRef,
   useEffect,
@@ -20,13 +21,14 @@ type Props = {
 
 export const ModalSavePassword = forwardRef<ModalRef, Props>(
   ({ password }, ref) => {
-    const { masterKey, token } = useUserContext();
+    const { setMasterKey, setToken, masterKey, token } = useUserContext();
     const [visible, setVisible] = useState(false);
     const [newPassword, setNewPassword] = useState({
       account: "",
       password: "",
     });
     const modalLoadingRef = useRef<ModalRef>(null);
+    const router = useRouter();
 
     useEffect(() => {
       setNewPassword((prevState) => ({ ...prevState, password: password }));
@@ -58,6 +60,12 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
             accountName: newPassword.account,
             passwordHash: encrypted,
           },
+          onUnauthorized: () => {
+            toast("info", "Sessão expirada");
+            setToken("");
+            setMasterKey("");
+            router.replace({ pathname: "/" });
+          },
         });
         if (res.data.statusCode != 200) {
           toast("info", res.data.message);
@@ -66,7 +74,7 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
         toast("success", "Senha salva com sucesso!");
         handleClose();
       } catch (error: any) {
-        alert(error.message);
+        console.error(error.message);
       } finally {
         modalLoadingRef.current?.close();
       }

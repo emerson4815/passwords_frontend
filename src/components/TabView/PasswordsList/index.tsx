@@ -65,7 +65,7 @@ export function PasswordsList({ index }: Props) {
         });
       }
       const passwordsDecripted = res.data.data
-        .filter((item) => !item.isOnTrash)
+        // .filter((item) => !item.isOnTrash)
         .map((item) => {
           try {
             const decryptedPassword = decrypt(item.passwordHash, masterKey);

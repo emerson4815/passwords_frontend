@@ -1,8 +1,11 @@
+// eslint-disable-next-line import/no-unassigned-import
+import "react-native-get-random-values";
+
 import { UserProvider } from "@/src/context/useUserContext";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { Dimensions } from "react-native";
-import 'react-native-get-random-values';
+import "react-native-get-random-values";
 import Toast, {
   ErrorToast,
   InfoToast,

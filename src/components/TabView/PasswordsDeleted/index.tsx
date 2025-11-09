@@ -33,21 +33,18 @@ export function PasswordsDeleted({ index }: Props) {
   const handleUpdateList = async (page: number) => {
     setLoading(true);
     try {
-      const res = await fetchData<Account[]>(
-        `/Account/All?pageNumber=${page}`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-          onUnauthorized: () => {
-            toast("info", "Sessão expirada");
-            setToken("");
-            setMasterKey("");
-            router.replace({ pathname: "/" });
-          },
-        }
-      );
+      const res = await fetchData<Account[]>(`/Account/All?pageNumber=${3}`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        onUnauthorized: () => {
+          toast("info", "Sessão expirada");
+          setToken("");
+          setMasterKey("");
+          router.replace({ pathname: "/" });
+        },
+      });
       if (res.data.statusCode != 200) {
         toast("error", res.data.message);
         return;
