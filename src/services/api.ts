@@ -1,6 +1,6 @@
 import { ResponseApi } from "../types/types";
 
-const URL_BASE = process.env.EXPO_PUBLIC_API_URL;
+const URL_BASE = "https://passwordsbackend-production.up.railway.app/v1/api";
 
 export const fetchData = async <T>(
   url: string,
