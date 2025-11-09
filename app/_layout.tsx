@@ -1,4 +1,4 @@
-import { MasterKeyProvider } from "@/src/context/useUserContext";
+import { UserProvider } from "@/src/context/useUserContext";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { Dimensions } from "react-native";
@@ -63,14 +63,14 @@ export default function RootLayout() {
   };
   return (
     <>
-      <MasterKeyProvider>
+      <UserProvider>
         <Stack
           screenOptions={{
             headerShown: false,
           }}
         />
         <Toast config={toastConfig} />
-      </MasterKeyProvider>
+      </UserProvider>
     </>
   );
 }

@@ -7,9 +7,10 @@ import { useUserContext } from "@/src/context/useUserContext";
 import { fetchData } from "@/src/services/api";
 import { ModalRef } from "@/src/types/types";
 import toast from "@/src/utils/toast";
+import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import React, { useRef, useState } from "react";
-import { KeyboardAvoidingView, StyleSheet, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { KeyboardAvoidingView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 type Login = {
   email: string;
@@ -21,10 +22,16 @@ export function LoginPage() {
     email: "",
     password: "",
   });
-  const { setToken } = useUserContext();
+  const { setToken, userLogin, setUserLogin } = useUserContext();
   const modalRef = useRef<ModalRef>(null);
   const modalLoadingRef = useRef<ModalRef>(null);
+  const [savePassword, setSavePassword] = useState(true);
   const route = useRouter();
+
+  useEffect(() => {
+    setLogin({ email: userLogin.email, password: userLogin.password })
+  }, [])
+
 
   const handleLogin = async () => {
     if (login.email === "" || login.password == "") {
@@ -32,6 +39,12 @@ export function LoginPage() {
       return;
     } //setLoading(true);
     modalLoadingRef.current?.open();
+    if (savePassword) {
+      setUserLogin({ email: login.email, password: login.password })
+    } else {
+      setUserLogin({ email: "", password: "" })
+    }
+
     try {
       const res = await fetchData<string>("/user/login", {
         method: "POST",
@@ -64,6 +77,7 @@ export function LoginPage() {
       >
         <TextInputComponent
           label="email"
+          inputMode="email"
           value={login.email}
           onChangeText={(value) =>
             setLogin((prevState) => ({ ...prevState, email: value }))
@@ -77,7 +91,13 @@ export function LoginPage() {
           }
           isPassword={true}
         />
-        {/* <Text style={styles.textMessage}>{textMessage}</Text> */}
+        <TouchableOpacity
+          style={{ marginVertical: 13, flexDirection: "row", gap: 7, alignItems: "center" }}
+          onPress={() => setSavePassword(!savePassword)}
+        >
+          <Feather name={savePassword ? "check-square" : "square"} size={17} />
+          <Text style={{ fontFamily: "QuickSand-Bold" }}>Salvar Senha</Text>
+        </TouchableOpacity>
         <View style={{ gap: 7, marginVertical: 13 }}>
           <ButtonComponent label="Entrar" onPress={handleLogin} />
           <ButtonComponent
