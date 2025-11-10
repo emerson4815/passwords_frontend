@@ -125,16 +125,35 @@ export function Main() {
         marginTop: 15,
       }}
     >
-      <View style={{ flexDirection: "row" }}>
-        <Feather
-          name={menuVisible ? "x" : "menu"}
-          size={23}
-          color={Colors.background}
-          style={{ marginHorizontal: 17 }}
+      <View style={{ marginLeft: 13 }}>
+        <TouchableOpacity
           onPress={() => setMenuVisible(!menuVisible)}
-        />
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 7,
+            margin: 3,
+          }}
+        >
+          <Feather
+            name={menuVisible ? "x" : "menu"}
+            size={23}
+            color={Colors.background}
+          />
+          <Text
+            style={{
+              fontFamily: "QuickSand-Semibold",
+              fontSize: 17,
+              display: menuVisible ? "flex" : "none",
+            }}
+          >
+            Menu
+          </Text>
+        </TouchableOpacity>
         <Animated.View
           style={{
+            marginTop: 7,
+            marginLeft: 17,
             opacity,
             transform: [{ translateY }],
             display: menuVisible ? "flex" : "none",
