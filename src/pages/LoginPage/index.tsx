@@ -3,6 +3,7 @@ import { Logo } from "@/src/components/Logo";
 import { ModalCreateAccount } from "@/src/components/Modals/ModalCreateAccount";
 import { ModalLoading } from "@/src/components/Modals/ModalLoading";
 import { TextInputComponent } from "@/src/components/TextInput";
+import { Colors } from "@/src/constants/theme";
 import { useUserContext } from "@/src/context/useUserContext";
 import { fetchData } from "@/src/services/api";
 import { ModalRef } from "@/src/types/types";
@@ -110,12 +111,17 @@ export function LoginPage() {
           <Feather name={savePassword ? "check-square" : "square"} size={17} />
           <Text style={{ fontFamily: "QuickSand-Bold" }}>Salvar Senha</Text>
         </TouchableOpacity>
-        <View style={{ gap: 7, marginVertical: 13 }}>
+        <View style={{ gap: 20, marginVertical: 13 }}>
           <ButtonComponent label="Entrar" onPress={handleLogin} />
-          <ButtonComponent
-            label="Criar Conta"
-            onPress={() => modalRef.current?.open()}
-          />
+          <View style={{ gap: 7 }}>
+            <Text
+              onPress={() => modalRef.current?.open()}
+              style={styles.textButton}
+            >
+              Não tem conta?
+            </Text>
+            {/* <Text style={styles.textButton}>Esqueceu a senha?</Text> */}
+          </View>
         </View>
       </View>
 
@@ -133,5 +139,11 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     paddingTop: "15%",
     // justifyContent: "center"
+  },
+  textButton: {
+    textAlign: "center",
+    fontStyle: "italic",
+    fontWeight: "500",
+    color: Colors.subTitle,
   },
 });

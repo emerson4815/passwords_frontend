@@ -5,12 +5,20 @@ import {
   LOWERCASE,
   NUMERICS,
 } from "@/src/constants/characters";
+import { Colors } from "@/src/constants/theme";
 import { CharacterType, GeneratedPassword, ModalRef } from "@/src/types/types";
 import { copyToClipboard } from "@/src/utils/copyToClipboard";
-import { MaterialIcons } from "@expo/vector-icons";
+import { Entypo, Feather, MaterialIcons } from "@expo/vector-icons";
 import Slider from "@react-native-community/slider";
 import React, { useEffect, useRef, useState } from "react";
-import { Dimensions, Text, TouchableOpacity, View } from "react-native";
+import {
+  Animated,
+  Dimensions,
+  Easing,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { ButtonComponent } from "../../ButtonComponent";
 import { Logo } from "../../Logo";
 import { ModalMasterKey } from "../../Modals/ModalMasterKey";
@@ -23,13 +31,15 @@ export function Main() {
   const [genedatedPassword, setGeneratedPassword] = useState<GeneratedPassword>(
     { length: 10, password: "" }
   );
+  const [menuVisible, setMenuVisible] = useState(false);
 
   const modalRef = useRef<ModalRef>(null);
   const modalMasterKeyRef = useRef<ModalRef>(null);
+  const slideAnim = useRef(new Animated.Value(0)).current;
 
   const logout = useLogout();
   useEffect(() => {
-    modalMasterKeyRef.current?.open();
+    //modalMasterKeyRef.current?.open();
     setGeneratedPassword({ length: 10, password: "" });
   }, []);
 
@@ -90,126 +100,168 @@ export function Main() {
     );
   };
 
+  useEffect(() => {
+    Animated.timing(slideAnim, {
+      toValue: menuVisible ? 1 : 0,
+      duration: 250,
+      easing: Easing.inOut(Easing.ease),
+      useNativeDriver: true,
+    }).start();
+  }, [menuVisible]);
+
+  const translateY = slideAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [-10, 0],
+  });
+
+  const opacity = slideAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 1],
+  });
+
   return (
     <View
       style={{
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
+        marginTop: 15,
       }}
     >
-      <View
-        style={{
-          // flex: 0.3,
-          // backgroundColor: "red",
-          width: "100%",
-          justifyContent: "flex-end",
-          alignItems: "center",
-        }}
-      >
-        <Logo />
-        {}
-        <Text style={styles.textTitle}>Senha Gerada</Text>
-
-        <TouchableOpacity
-          style={styles.passwordContainer}
-          onPress={
-            genedatedPassword.password != ""
-              ? () => copyToClipboard(genedatedPassword.password)
-              : undefined
-          }
-        >
-          <Text
-            style={[
-              styles.textPassword,
-              { color: genedatedPassword.password != "" ? undefined : "grey" },
-            ]}
-          >
-            {genedatedPassword.password != ""
-              ? genedatedPassword.password
-              : "Clique em Gerar Senha"}
-          </Text>
-          {genedatedPassword.password !== "" && (
-            <MaterialIcons
-              style={{ width: "10%" }}
-              name={"content-copy"}
-              color={"#000"}
-              size={24}
-            />
-          )}
-        </TouchableOpacity>
-      </View>
-      <View
-        style={{
-          // flex: 0.2,
-          // backgroundColor: "purple",
-          width: "100%",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <Text style={styles.textSize}>
-          Tamanho da senha {genedatedPassword.length}
-        </Text>
-        <Slider
+      <View style={{ flexDirection: "row" }}>
+        <Feather
+          name={menuVisible ? "x" : "menu"}
+          size={23}
+          color={Colors.background}
+          style={{ marginHorizontal: 17 }}
+          onPress={() => setMenuVisible(!menuVisible)}
+        />
+        <Animated.View
           style={{
-            width: Dimensions.get("screen").width * 0.7,
-            height: 30,
-            marginBottom: 13,
+            opacity,
+            transform: [{ translateY }],
+            display: menuVisible ? "flex" : "none",
           }}
-          minimumValue={5}
-          maximumValue={15}
-          step={1}
-          onSlidingStart={() =>
-            setGeneratedPassword((prevState) => ({
-              ...prevState,
-              password: "",
-            }))
-          }
-          thumbTintColor="#222e49"
-          minimumTrackTintColor="#222e49"
-          maximumTrackTintColor="#222e49"
-          value={genedatedPassword.length}
-          onValueChange={(newValue) =>
-            setGeneratedPassword((prevState) => ({
-              ...prevState,
-              length: newValue,
-            }))
-          }
-        />
-      </View>
-      <View
-        style={{
-          // flex: 0.5,
-          // backgroundColor: "pink",
-          justifyContent: "flex-start",
-          width: "100%",
-          alignItems: "center",
-        }}
-      >
-        <CharacterSelectComponent
-          characters={characters}
-          handleSelectChar={handleSelectChar}
-          handleGeneratePassword={handleGeneratePassword}
-          generateAnother={genedatedPassword.password !== ""}
-        />
-        <View style={{ width: "50%", gap: 7 }}>
-          <ButtonComponent
-            label="Adicionar Senha"
-            onPress={() => modalRef.current?.open()}
-          />
-          <ButtonComponent
-            label="Chave Mestre"
+        >
+          <TouchableOpacity
             onPress={() => modalMasterKeyRef.current?.open()}
-          />
-          <ButtonComponent label="Sair" onPress={logout} />
-        </View>
-        <ModalSavePassword
-          ref={modalRef}
-          password={genedatedPassword.password}
-        />
-        <ModalMasterKey ref={modalMasterKeyRef} />
+            style={styles.iconButton}
+          >
+            <Entypo name="key" size={17} color={Colors.background} />
+
+            <Text style={styles.textMenu}>Gerenciar Senha Mestre</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={logout} style={styles.iconButton}>
+            <Entypo name="log-out" size={17} color={Colors.background} />
+            <Text style={styles.textMenu}>Sair</Text>
+          </TouchableOpacity>
+        </Animated.View>
       </View>
+      <Animated.View style={{ transform: [{ translateY }] }}>
+        <View
+          style={{
+            width: "100%",
+            justifyContent: "flex-end",
+            alignItems: "center",
+          }}
+        >
+          <Logo />
+          <Text style={styles.textTitle}>Senha Gerada</Text>
+
+          <TouchableOpacity
+            style={styles.passwordContainer}
+            onPress={
+              genedatedPassword.password != ""
+                ? () => copyToClipboard(genedatedPassword.password)
+                : undefined
+            }
+          >
+            <Text
+              style={[
+                styles.textPassword,
+                {
+                  color: genedatedPassword.password != "" ? undefined : "grey",
+                },
+              ]}
+            >
+              {genedatedPassword.password != ""
+                ? genedatedPassword.password
+                : "Clique em Gerar Senha"}
+            </Text>
+            {genedatedPassword.password !== "" && (
+              <MaterialIcons
+                style={{ width: "10%" }}
+                name={"content-copy"}
+                color={"#000"}
+                size={24}
+              />
+            )}
+          </TouchableOpacity>
+        </View>
+        <View
+          style={{
+            // flex: 0.2,
+            // backgroundColor: "purple",
+            width: "100%",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Text style={styles.textSize}>
+            Tamanho da senha {genedatedPassword.length}
+          </Text>
+          <Slider
+            style={{
+              width: Dimensions.get("screen").width * 0.7,
+              height: 30,
+              marginBottom: 13,
+            }}
+            minimumValue={5}
+            maximumValue={15}
+            step={1}
+            onSlidingStart={() =>
+              setGeneratedPassword((prevState) => ({
+                ...prevState,
+                password: "",
+              }))
+            }
+            thumbTintColor="#222e49"
+            minimumTrackTintColor="#222e49"
+            maximumTrackTintColor="#222e49"
+            value={genedatedPassword.length}
+            onValueChange={(newValue) =>
+              setGeneratedPassword((prevState) => ({
+                ...prevState,
+                length: newValue,
+              }))
+            }
+          />
+        </View>
+        <View
+          style={{
+            // flex: 0.5,
+            // backgroundColor: "pink",
+            justifyContent: "flex-start",
+            width: "100%",
+            alignItems: "center",
+          }}
+        >
+          <CharacterSelectComponent
+            characters={characters}
+            handleSelectChar={handleSelectChar}
+            handleGeneratePassword={handleGeneratePassword}
+            generateAnother={genedatedPassword.password !== ""}
+          />
+          <View style={{ width: "50%", gap: 7 }}>
+            <ButtonComponent
+              label="Adicionar Senha"
+              onPress={() => modalRef.current?.open()}
+            />
+          </View>
+          <ModalSavePassword
+            ref={modalRef}
+            password={genedatedPassword.password}
+          />
+          <ModalMasterKey ref={modalMasterKeyRef} />
+        </View>
+      </Animated.View>
     </View>
   );
 }

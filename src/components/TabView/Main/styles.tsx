@@ -51,4 +51,15 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     fontFamily: "QuickSand-Semibold",
   },
+  iconButton: {
+    padding: 5,
+    borderColor: Colors.subTitle,
+    borderRadius: 7,
+    flexDirection: "row",
+    gap: 3,
+  },
+  textMenu: {
+    fontFamily: "QuickSand-Semibold",
+    color: "#555",
+  },
 });
