@@ -10,83 +10,91 @@ const textMessage =
   "for fazer o login, ela será usada para codificar as senha. Favor anotar ela, pois caso o usuário esqueça, " +
   "não será possível recuperar as senhas.";
 
-export const ModalMasterKey = forwardRef<ModalRef>((_props, ref) => {
-  const [visible, setVisible] = useState(false);
-  const { masterKey, setMasterKey } = useUserContext();
-  const [newMasterKey, setNewMasterKey] = useState("");
+type Props = {
+  onClose: (value: React.SetStateAction<boolean>) => void;
+};
 
-  useEffect(() => {
-    setNewMasterKey(masterKey);
-  }, []);
+export const ModalMasterKey = forwardRef<ModalRef, Props>(
+  ({ onClose }, ref) => {
+    const [visible, setVisible] = useState(false);
+    const { masterKey, setMasterKey } = useUserContext();
+    const [newMasterKey, setNewMasterKey] = useState("");
 
-  useImperativeHandle(ref, () => ({
-    open: () => setVisible(true),
-    close: () => setVisible(false),
-  }));
+    useEffect(() => {
+      setNewMasterKey(masterKey);
+    }, []);
 
-  return (
-    <Modal
-      visible={visible}
-      transparent={true}
-      onRequestClose={() => setVisible(false)}
-    >
-      <View
-        style={{
-          flex: 1,
-          backgroundColor: "rgba(0,0,0,0.8)",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+    useImperativeHandle(ref, () => ({
+      open: () => setVisible(true),
+      close: () => setVisible(false),
+    }));
+
+    const handleClose = () => {
+      setVisible(false);
+      onClose(false);
+    };
+
+    return (
+      <Modal visible={visible} transparent={true} onRequestClose={handleClose}>
         <View
           style={{
-            backgroundColor: "#fff",
-            padding: 15,
-            width: "90%",
-            borderRadius: 7,
+            flex: 1,
+            backgroundColor: "rgba(0,0,0,0.8)",
+            alignItems: "center",
+            justifyContent: "center",
           }}
         >
-          <Text
-            style={{
-              textAlign: "center",
-              fontFamily: "QuickSand-Bold",
-              fontSize: 17,
-            }}
-          >
-            Configurar Chave Mestre
-          </Text>
-          <TextInputComponent
-            value={newMasterKey}
-            label="Chave Mestre"
-            onChangeText={(e) => setNewMasterKey(e)}
-          />
-          <Text
-            style={{
-              color: "#6d2d2d",
-              fontStyle: "italic",
-            }}
-          >
-            {textMessage}
-          </Text>
           <View
             style={{
-              marginTop: 17,
-              gap: 7,
-              justifyContent: "flex-end",
-              flexDirection: "row",
+              backgroundColor: "#fff",
+              padding: 15,
+              width: "90%",
+              borderRadius: 7,
             }}
           >
-            <ButtonComponent label="Fechar" onPress={() => setVisible(false)} />
-            <ButtonComponent
-              label="Salvar"
-              onPress={() => {
-                setMasterKey(newMasterKey);
-                setVisible(false);
+            <Text
+              style={{
+                textAlign: "center",
+                fontFamily: "QuickSand-Bold",
+                fontSize: 17,
               }}
+            >
+              Configurar Chave Mestre
+            </Text>
+            <TextInputComponent
+              value={newMasterKey}
+              label="Chave Mestre"
+              onChangeText={(e) => setNewMasterKey(e)}
             />
+            <Text
+              style={{
+                color: "#6d2d2d",
+                fontStyle: "italic",
+              }}
+            >
+              {textMessage}
+            </Text>
+            <View
+              style={{
+                marginTop: 17,
+                gap: 7,
+                justifyContent: "flex-end",
+                flexDirection: "row",
+              }}
+            >
+              <ButtonComponent label="Fechar" onPress={handleClose} />
+              <ButtonComponent
+                label="Salvar"
+                onPress={() => {
+                  setMasterKey(newMasterKey);
+                  handleClose();
+                  //onclose()
+                }}
+              />
+            </View>
           </View>
         </View>
-      </View>
-    </Modal>
-  );
-});
+      </Modal>
+    );
+  }
+);

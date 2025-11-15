@@ -26,10 +26,7 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     fontFamily: "QuickSand-Semibold",
   },
-  textSize: {
-    fontFamily: "QuickSand-Semibold",
-    color: "grey",
-  },
+
   optionsButton: {
     flexDirection: "row",
     marginVertical: 3,
