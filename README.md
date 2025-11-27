@@ -1,50 +1,82 @@
-# Welcome to your Expo app 👋
+# 📱 Passwords App — React Native
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+![React Native](https://img.shields.io/badge/React%20Native-Expo-blue)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blueviolet)
+![Platform-Android](https://img.shields.io/badge/Platform-Android-green)
 
-## Get started
+---
 
-1. Install dependencies
+## 📌 Sobre o Projeto
 
-   ```bash
-   npm install
-   ```
+Este é o aplicativo **mobile** que consome o backend em .NET para gerenciamento de senhas.  
+Ele faz parte de um sistema **zero-knowledge**, onde a senha-mestra do usuário é usada para criptografar os dados **antes** de serem enviados ao servidor.
 
-2. Start the app
+O app permite:
 
-   ```bash
-   npx expo start
-   ```
+- ✔ Criar conta
+- ✔ Login via JWT
+- ✔ Informar senha-mestra
+- ✔ Criar, editar e visualizar senhas criptografadas
+- ✔ Comunicação direta com a API desenvolvida por mim
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🖥 Backend do Projeto
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+O app utiliza esta API:
 
-## Get a fresh project
+🔗 **Passwords Backend (.NET)**  
+https://github.com/Emerson2342/passwords_backend
 
-When you're ready, run:
+---
+
+## 🖼 Screenshots
+
+As imagens estão na pasta `/assets/screenshots`.
+
+Exemplo de visualização:
+
+<img src="./assets/screenshots/login.jpeg" width="250" />
+<img src="./assets/screenshots/home.jpeg" width="250" />
+<img src="./assets/screenshots/createPassword.jpeg" width="250" />
+<img src="./assets/screenshots/passwordsList.jpeg" width="250" />
+
+---
+
+## 🚀 Instalação, Build e Teste Android (Expo Prebuild)
 
 ```bash
-npm run reset-project
+# 1. Clone o repositório
+git clone https://github.com/Emerson2342/passwords.git
+
+# 2. Entre na pasta
+cd passwords
+
+# 3. Instale as dependências
+npm install
+# ou
+yarn
+
+# 4. Gere os arquivos nativos com o prebuild
+npx expo prebuild
+
+# 5. Entre na pasta Android
+cd android
+
+# 6. Gere o APK de debug
+# Windows
+gradlew.bat assembleDebug
+# Linux / macOS
+./gradlew assembleDebug
+
+# 7. O APK gerado estará em
+# android/app/build/outputs/apk/debug/app-debug.apk
+
+# 8. Instale no emulador ou dispositivo físico
+# Exemplo para Android Emulator
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+
+
+# 4. Inicie o projeto
+npx expo start
 ```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
