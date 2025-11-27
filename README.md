@@ -36,10 +36,7 @@ As imagens estão na pasta `/assets/screenshots`.
 
 Exemplo de visualização:
 
-<img src="./assets/screenshots/login.jpeg" width="250" />
-<img src="./assets/screenshots/home.jpeg" width="250" />
-<img src="./assets/screenshots/createPassword.jpeg" width="250" />
-<img src="./assets/screenshots/passwordsList.jpeg" width="250" />
+<img src="./assets/screenshots/login.jpeg" width="200" height="auto" /> <img src="./assets/screenshots/home.jpeg" width="200" height="auto" /> <img src="./assets/screenshots/createPassword.jpeg" width="200" height="auto" /> <img src="./assets/screenshots/passwordsList.jpeg" width="200" height="auto" />
 
 ---
 
