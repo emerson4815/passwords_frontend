@@ -35,7 +35,7 @@ export interface Account {
 export interface ResponseApi<T> {
   statusCode: number;
   message: string;
-  data: T;
+  data?: T;
 }
 
 export interface Pagination {

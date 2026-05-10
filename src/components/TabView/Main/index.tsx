@@ -15,7 +15,7 @@ import {
 import { ButtonComponent } from "../../ButtonComponent";
 import { Logo } from "../../Logo";
 import { ModalMasterKey } from "../../Modals/ModalMasterKey";
-import { ModalSavePassword } from "../../Modals/ModalSavePassword";
+import { ModalPassword } from "../../Modals/ModalSavePassword";
 import { SliderComponent } from "../../Slider";
 import { CharacterSelectComponent } from "./CharacterSelectComponent";
 import { PasswordGeneratedComponent } from "./PasswordGeneratedComponent";
@@ -24,7 +24,7 @@ import { styles } from "./styles";
 export function Main() {
   const [characters, setCharacters] = useState<CharacterType[]>(characterslist);
   const [genedatedPassword, setGeneratedPassword] = useState<GeneratedPassword>(
-    { length: 10, password: "" }
+    { length: 10, password: "" },
   );
   const [menuVisible, setMenuVisible] = useState(false);
 
@@ -59,8 +59,8 @@ export function Main() {
   const handleSelectChar = (char: CharacterType) => {
     setCharacters((prevState) =>
       prevState.map((item) =>
-        item.id === char.id ? { ...item, isSelected: !char.isSelected } : item
-      )
+        item.id === char.id ? { ...item, isSelected: !char.isSelected } : item,
+      ),
     );
   };
 
@@ -144,7 +144,7 @@ export function Main() {
               generatePassword(
                 characters,
                 genedatedPassword,
-                setGeneratedPassword
+                setGeneratedPassword,
               )
             }
             generateAnother={genedatedPassword.password !== ""}
@@ -157,7 +157,11 @@ export function Main() {
           </View>
         </View>
       </Animated.View>
-      <ModalSavePassword ref={modalRef} password={genedatedPassword.password} />
+      <ModalPassword
+        ref={modalRef}
+        password={genedatedPassword.password}
+        isUpdating={false}
+      />
       <ModalMasterKey
         ref={modalMasterKeyRef}
         onClose={() => setMenuVisible(false)}

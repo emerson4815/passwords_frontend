@@ -62,7 +62,7 @@ export function LoginPage() {
       } else {
         setUserLogin({ email: "", password: "" });
       }
-      setToken(res.data.data);
+      setToken(res.data.data ?? "");
       route.replace({ pathname: "/home" });
     } catch (error: any) {
       setToken("");

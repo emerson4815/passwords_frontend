@@ -1,6 +1,6 @@
 import { useUserContext } from "@/src/context/useUserContext";
 import { fetchData } from "@/src/services/api";
-import { ModalRef } from "@/src/types/types";
+import { Account, ModalRef } from "@/src/types/types";
 import { encrypt } from "@/src/utils/passwordUtils";
 import toast from "@/src/utils/toast";
 import {
@@ -15,11 +15,14 @@ import { TextInputComponent } from "../TextInput";
 import { ModalLoading } from "./ModalLoading";
 
 type Props = {
-  password: string;
+  password?: string;
+  isUpdating: boolean;
+  itemToEdit?: Account;
+  onSuccess?: () => Promise<void>;
 };
 
-export const ModalSavePassword = forwardRef<ModalRef, Props>(
-  ({ password }, ref) => {
+export const ModalPassword = forwardRef<ModalRef, Props>(
+  ({ password, itemToEdit, isUpdating, onSuccess }, ref) => {
     const { masterKey, token } = useUserContext();
     const [visible, setVisible] = useState(false);
     const [newPassword, setNewPassword] = useState({
@@ -29,14 +32,21 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
     const modalLoadingRef = useRef<ModalRef>(null);
 
     useEffect(() => {
-      setNewPassword((prevState) => ({ ...prevState, password: password }));
-    }, [password]);
+      if (isUpdating && itemToEdit) {
+        setNewPassword({
+          account: itemToEdit.accountName,
+          password: itemToEdit.passwordHash,
+        });
+      } else {
+        setNewPassword((prev) => ({ ...prev, password: password ?? "" }));
+      }
+    }, [password, itemToEdit]);
 
     const buttonDisable =
       newPassword.account === "" || newPassword.password === "";
 
     const handleClose = () => {
-      setNewPassword({ account: "", password: password });
+      setNewPassword({ account: "", password: password ?? "" });
       setVisible(false);
     };
 
@@ -66,6 +76,36 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
         toast("success", "Senha salva com sucesso!");
         handleClose();
       } catch (error: any) {
+        toast("error", error.message ?? "Erro ao salvar a senha");
+        console.error(error.message);
+      } finally {
+        modalLoadingRef.current?.close();
+      }
+    };
+    const handleUpdate = async () => {
+      try {
+        modalLoadingRef.current?.open();
+        const encrypted = encrypt(newPassword.password, masterKey);
+        const res = await fetchData(`/account/${itemToEdit?.id}`, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          body: {
+            accountName: newPassword.account,
+            passwordHash: encrypted,
+            isOnTrash: false,
+          },
+        });
+        if (res.data.statusCode != 200) {
+          toast("info", res.data.message);
+          return;
+        }
+        onSuccess?.();
+        toast("success", "Senha atualizada com sucesso!");
+        handleClose();
+      } catch (error: any) {
+        toast("error", error.message ?? "Erro ao atualizar a senha");
         console.error(error.message);
       } finally {
         modalLoadingRef.current?.close();
@@ -82,7 +122,9 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
       >
         <View style={styles.modal}>
           <View style={styles.container}>
-            <Text style={styles.textTitle}>Nova Senha</Text>
+            <Text style={styles.textTitle}>
+              {isUpdating ? "Atualizar Senha" : "Nova Senha"}
+            </Text>
             <TextInputComponent
               label="Conta"
               value={newPassword.account}
@@ -113,10 +155,10 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
                     borderColor: "#aaa",
                   },
                 ]}
-                onPress={handleSave}
+                onPress={isUpdating ? handleUpdate : handleSave}
               >
                 <Text style={[styles.textButton, { color: "#fff" }]}>
-                  Salvar
+                  {isUpdating ? "Atualizar" : "Salvar"}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -125,7 +167,7 @@ export const ModalSavePassword = forwardRef<ModalRef, Props>(
         <ModalLoading ref={modalLoadingRef} />
       </Modal>
     );
-  }
+  },
 );
 
 const styles = StyleSheet.create({

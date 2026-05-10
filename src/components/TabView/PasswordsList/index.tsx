@@ -36,13 +36,13 @@ export function PasswordsList({ index }: Props) {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
       if (res.data.statusCode != 200) {
         toast("error", res.data.message);
         return;
       }
-      const paginationHeader = res.headers.get("x-pagination");
+      const paginationHeader = res.headers?.get("x-pagination");
 
       if (paginationHeader) {
         const paginationResponse = JSON.parse(paginationHeader);
@@ -54,24 +54,26 @@ export function PasswordsList({ index }: Props) {
           totalPages: paginationResponse.totalPages,
         });
       }
-      const passwordsDecripted = res.data.data
-        // .filter((item) => !item.isOnTrash)
-        .map((item) => {
-          try {
-            const decryptedPassword = decrypt(item.passwordHash, masterKey);
-            return {
-              ...item,
-              passwordHash: decryptedPassword || "***CHAVE INVÁLIDA***",
-            };
-          } catch (error: any) {
-            return {
-              ...item,
-              passwordHash: "***ERRO AO DESCRIPTOGRAFAR***",
-            };
-          }
-        });
+      if (res.data.data) {
+        const passwordsDecripted = res.data.data
+          // .filter((item) => !item.isOnTrash)
+          .map((item) => {
+            try {
+              const decryptedPassword = decrypt(item.passwordHash, masterKey);
+              return {
+                ...item,
+                passwordHash: decryptedPassword || "***CHAVE INVÁLIDA***",
+              };
+            } catch (error: any) {
+              return {
+                ...item,
+                passwordHash: "***ERRO AO DESCRIPTOGRAFAR***",
+              };
+            }
+          });
 
-      setPasswords(passwordsDecripted);
+        setPasswords(passwordsDecripted);
+      }
     } catch (error: any) {
     } finally {
       setLoading(false);

@@ -1,12 +1,7 @@
 import { Account, ModalRef, Pagination } from "@/src/types/types";
 import { copyToClipboard } from "@/src/utils/copyToClipboard";
 import { default as CustomToast, default as toast } from "@/src/utils/toast";
-import {
-  Feather,
-  Fontisto,
-  MaterialCommunityIcons,
-  MaterialIcons,
-} from "@expo/vector-icons";
+import { Feather, Fontisto, MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useMemo, useRef, useState } from "react";
 import {
   FlatList,
@@ -20,6 +15,7 @@ import { useUserContext } from "../context/useUserContext";
 import { fetchData } from "../services/api";
 import { ModalConfirm } from "./Modals/ModalConfirm";
 import { ModalLoading } from "./Modals/ModalLoading";
+import { ModalPassword } from "./Modals/ModalSavePassword";
 import { PaginationComponent } from "./Pagination";
 
 type Props = {
@@ -44,12 +40,14 @@ export function PasswordsComponent({
     passwordHash: "",
     isOnTrash: false,
   });
+  const [itemToEdit, setItemToEdit] = useState<Account>();
   const modalRef = useRef<ModalRef>(null);
+  const modalUpdateRef = useRef<ModalRef>(null);
   const modalLoadingRef = useRef<ModalRef>(null);
 
   const sortedPasswords = useMemo(() => {
     return [...passwords].sort((a, b) =>
-      a.accountName.localeCompare(b.accountName)
+      a.accountName.localeCompare(b.accountName),
     );
   }, [passwords]);
 
@@ -106,12 +104,18 @@ export function PasswordsComponent({
       .catch((error: any) => {
         toast(
           "error",
-          "Houve um problema, tente novamente mais tarde!" + error.message
+          "Houve um problema, tente novamente mais tarde!" + error.message,
         );
       })
       .finally(() => modalLoadingRef.current?.close());
     // onSuccess();
     // CustomToast("success", "Senha removida com sucesso!");
+  };
+
+  const handleUpdateItem = (item: Account) => {
+    if (!item) return;
+    setItemToEdit(item);
+    modalUpdateRef.current?.open();
   };
 
   const renderItem = ({ item }: { item: Account }) => {
@@ -169,17 +173,20 @@ export function PasswordsComponent({
                 <Fontisto
                   name={itemToShow ? "unlocked" : "locked"}
                   color={itemToShow ? "#000" : "#aaa"}
-                  size={24}
+                  size={20}
                 />
               </TouchableOpacity>
             )}
             <TouchableOpacity
               onPress={() => copyToClipboard(item.passwordHash)}
             >
-              <MaterialIcons name={"content-copy"} color={"#aaa"} size={24} />
+              <Feather name={"copy"} color={"#aaa"} size={20} />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => handleUpdateItem(item)}>
+              <Feather name={"edit"} color={"#aaa"} size={20} />
             </TouchableOpacity>
             <TouchableOpacity onPress={() => handleDelete(item)}>
-              <Feather name={"trash-2"} color={"#aaa"} size={24} />
+              <Feather name={"trash-2"} color={"#df8686"} size={20} />
             </TouchableOpacity>
           </View>
         </View>
@@ -208,6 +215,14 @@ export function PasswordsComponent({
         />
       )}
       <ModalLoading ref={modalLoadingRef} />
+
+      <ModalPassword
+        ref={modalUpdateRef}
+        //password={itemToEdit?.passwordHash ?? ""}
+        onSuccess={() => onSuccess(pagination.pageNumber)}
+        itemToEdit={itemToEdit}
+        isUpdating={true}
+      />
     </View>
   );
 }
