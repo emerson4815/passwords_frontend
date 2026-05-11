@@ -82,7 +82,11 @@ export const ModalMasterKey = forwardRef<ModalRef, Props>(
                 flexDirection: "row",
               }}
             >
-              <ButtonComponent label="Fechar" onPress={handleClose} />
+              <ButtonComponent
+                label="Fechar"
+                cancelButton
+                onPress={handleClose}
+              />
               <ButtonComponent
                 label="Salvar"
                 onPress={() => {
@@ -96,5 +100,5 @@ export const ModalMasterKey = forwardRef<ModalRef, Props>(
         </View>
       </Modal>
     );
-  }
+  },
 );

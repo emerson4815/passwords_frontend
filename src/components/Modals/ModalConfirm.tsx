@@ -1,7 +1,8 @@
 import { Colors } from "@/src/constants/theme";
 import { Account, ModalRef } from "@/src/types/types";
 import React, { forwardRef, useImperativeHandle, useState } from "react";
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Modal, StyleSheet, Text, View } from "react-native";
+import { ButtonComponent } from "../ButtonComponent";
 
 type Props = {
   itemToDelete: Account;
@@ -43,27 +44,24 @@ export const ModalConfirm = forwardRef<ModalRef, Props>(
               ?
             </Text>
             <View style={styles.buttonContainer}>
-              <TouchableOpacity
+              <ButtonComponent
+                cancelButton
+                label="Cancelar"
+                onPress={handleClose}
+              />
+              {/* <TouchableOpacity
                 style={[styles.buttonContent, { backgroundColor: "#fff" }]}
                 onPress={handleClose}
               >
                 <Text style={styles.textButton}>Cancelar</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                //disabled={buttonDisable}
-                style={[styles.buttonContent]}
-                onPress={handleConfirm}
-              >
-                <Text style={[styles.textButton, { color: "#fff" }]}>
-                  Remover
-                </Text>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
+              <ButtonComponent label="Remover" onPress={handleConfirm} />
             </View>
           </View>
         </View>
       </Modal>
     );
-  }
+  },
 );
 
 const styles = StyleSheet.create({
@@ -87,17 +85,8 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     flexDirection: "row",
-    justifyContent: "space-around",
+    gap: 7,
     marginTop: 23,
-  },
-  buttonContent: {
-    backgroundColor: "#222e49",
-    padding: 7,
-    borderRadius: 7,
-    width: "40%",
-    alignSelf: "center",
-    marginTop: 13,
-    borderWidth: 1,
   },
   textButton: {
     textAlign: "center",

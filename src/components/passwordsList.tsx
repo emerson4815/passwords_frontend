@@ -1,5 +1,4 @@
 import { Account, ModalRef, Pagination } from "@/src/types/types";
-import { copyToClipboard } from "@/src/utils/copyToClipboard";
 import { default as CustomToast, default as toast } from "@/src/utils/toast";
 import { Feather, Fontisto, MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useMemo, useRef, useState } from "react";
@@ -13,6 +12,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useUserContext } from "../context/useUserContext";
 import { fetchData } from "../services/api";
+import { copyToClipboard } from "../utils/copyToClipboard";
 import { ModalConfirm } from "./Modals/ModalConfirm";
 import { ModalLoading } from "./Modals/ModalLoading";
 import { ModalPassword } from "./Modals/ModalSavePassword";
@@ -120,6 +120,8 @@ export function PasswordsComponent({
 
   const renderItem = ({ item }: { item: Account }) => {
     const itemToShow = idsToShow.includes(item.id);
+
+    const invalidKey = item.passwordHash === "***CHAVE INVÁLIDA***";
     return (
       <View
         style={[
@@ -182,10 +184,16 @@ export function PasswordsComponent({
             >
               <Feather name={"copy"} color={"#aaa"} size={20} />
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => handleUpdateItem(item)}>
+            <TouchableOpacity
+              disabled={invalidKey}
+              onPress={() => handleUpdateItem(item)}
+            >
               <Feather name={"edit"} color={"#aaa"} size={20} />
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => handleDelete(item)}>
+            <TouchableOpacity
+              disabled={invalidKey}
+              onPress={() => handleDelete(item)}
+            >
               <Feather name={"trash-2"} color={"#df8686"} size={20} />
             </TouchableOpacity>
           </View>

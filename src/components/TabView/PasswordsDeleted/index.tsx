@@ -39,13 +39,13 @@ export function PasswordsDeleted({ index }: Props) {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
       if (res.data.statusCode != 200) {
         toast("error", res.data.message);
         return;
       }
-      const paginationHeader = res.headers.get("x-pagination");
+      const paginationHeader = res?.headers?.get("x-pagination");
 
       if (paginationHeader) {
         const paginationResponse = JSON.parse(paginationHeader);
@@ -57,6 +57,7 @@ export function PasswordsDeleted({ index }: Props) {
           totalPages: paginationResponse.totalPages,
         });
       }
+      if (!res.data.data) return;
       const passwordsDecripted = res.data.data
         .filter((item) => item.isOnTrash)
         .map((item) => {

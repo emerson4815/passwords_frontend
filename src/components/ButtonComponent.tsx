@@ -20,10 +20,7 @@ export function ButtonComponent({
       style={
         cancelButton
           ? styles.cancelButton
-          : [
-              styles.button,
-              { backgroundColor: disabled ? "gray" : Colors.background },
-            ]
+          : [styles.button, disabled && { opacity: 0.7 }]
       }
       onPress={onPress}
       disabled={disabled}
@@ -43,11 +40,13 @@ const styles = StyleSheet.create({
     padding: 7,
     borderWidth: 1,
     backgroundColor: Colors.background,
+    flex: 1,
   },
   cancelButton: {
     padding: 7,
     borderRadius: 5,
     borderWidth: 1,
+    flex: 1,
   },
   textButton: {
     fontFamily: "QuickSand-Bold",

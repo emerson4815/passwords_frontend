@@ -10,7 +10,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Modal, StyleSheet, Text, View } from "react-native";
+import { ButtonComponent } from "../ButtonComponent";
 import { TextInputComponent } from "../TextInput";
 import { ModalLoading } from "./ModalLoading";
 
@@ -140,13 +141,18 @@ export const ModalPassword = forwardRef<ModalRef, Props>(
               }
             />
             <View style={styles.buttonContainer}>
-              <TouchableOpacity
+              <ButtonComponent
+                label={"Cancelar"}
+                onPress={handleClose}
+                cancelButton
+              />
+              {/* <TouchableOpacity
                 style={[styles.buttonContent, { backgroundColor: "#fff" }]}
                 onPress={handleClose}
               >
                 <Text style={styles.textButton}>Cancelar</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
+              </TouchableOpacity> */}
+              {/* <TouchableOpacity
                 disabled={buttonDisable}
                 style={[
                   styles.buttonContent,
@@ -160,7 +166,12 @@ export const ModalPassword = forwardRef<ModalRef, Props>(
                 <Text style={[styles.textButton, { color: "#fff" }]}>
                   {isUpdating ? "Atualizar" : "Salvar"}
                 </Text>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
+              <ButtonComponent
+                label={isUpdating ? "Atualizar" : "Salvar"}
+                disabled={buttonDisable}
+                onPress={handleClose}
+              />
             </View>
           </View>
         </View>
@@ -191,7 +202,7 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     flexDirection: "row",
-    justifyContent: "space-around",
+    gap: 7,
     marginTop: 23,
   },
   buttonContent: {
