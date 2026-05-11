@@ -18,7 +18,7 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.missinhoo.passwords.app"
+      "package": "com.missinhoo.passwords"
     },
     "web": {
       "output": "static",
@@ -44,11 +44,7 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {},
-      "eas": {
-        "projectId": "911cc21e-4a27-4766-90b8-a9db4152fa70"
-      }
-    },
-    "owner": "emerson2342"
+      "router": {}
+    }
   }
 }
