@@ -170,7 +170,7 @@ export const ModalPassword = forwardRef<ModalRef, Props>(
               <ButtonComponent
                 label={isUpdating ? "Atualizar" : "Salvar"}
                 disabled={buttonDisable}
-                onPress={handleClose}
+                onPress={isUpdating ? handleUpdate : handleSave}
               />
             </View>
           </View>
@@ -204,6 +204,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 7,
     marginTop: 23,
+    justifyContent: "flex-end",
   },
   buttonContent: {
     backgroundColor: "#222e49",

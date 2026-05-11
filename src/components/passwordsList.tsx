@@ -1,5 +1,5 @@
 import { Account, ModalRef, Pagination } from "@/src/types/types";
-import { default as CustomToast, default as toast } from "@/src/utils/toast";
+import toast from "@/src/utils/toast";
 import { Feather, Fontisto, MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useMemo, useRef, useState } from "react";
 import {
@@ -80,7 +80,6 @@ export function PasswordsComponent({
     })
       .then((res) => {
         toast("Success", "Senha restaurada com sucesso");
-        CustomToast("success", "Senha restaurada com sucesso!");
         onSuccess(pagination.pageNumber);
       })
       .catch((error: any) => {
@@ -108,8 +107,6 @@ export function PasswordsComponent({
         );
       })
       .finally(() => modalLoadingRef.current?.close());
-    // onSuccess();
-    // CustomToast("success", "Senha removida com sucesso!");
   };
 
   const handleUpdateItem = (item: Account) => {

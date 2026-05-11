@@ -40,13 +40,11 @@ const styles = StyleSheet.create({
     padding: 7,
     borderWidth: 1,
     backgroundColor: Colors.background,
-    flex: 1,
   },
   cancelButton: {
     padding: 7,
     borderRadius: 5,
     borderWidth: 1,
-    flex: 1,
   },
   textButton: {
     fontFamily: "QuickSand-Bold",

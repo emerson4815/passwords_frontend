@@ -87,6 +87,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 7,
     marginTop: 23,
+    justifyContent: "flex-end",
   },
   textButton: {
     textAlign: "center",

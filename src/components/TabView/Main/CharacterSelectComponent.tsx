@@ -55,8 +55,10 @@ export function CharacterSelectComponent({
         );
       })}
       <View style={{ width: "50%", margin: 7 }}>
-
-        <ButtonComponent label={generateAnother ? "Gerar Outra Senha" : "Gerar Senha"} onPress={handleGeneratePassword} />
+        <ButtonComponent
+          label={generateAnother ? "Gerar Outra Senha" : "Gerar Senha"}
+          onPress={handleGeneratePassword}
+        />
       </View>
     </View>
   );

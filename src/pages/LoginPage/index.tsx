@@ -79,7 +79,6 @@ export function LoginPage() {
           marginLeft: "15%",
           marginRight: "15%",
           justifyContent: "center",
-          flex: 0.1,
         }}
       >
         <TextInputComponent
@@ -112,7 +111,7 @@ export function LoginPage() {
           <Feather name={savePassword ? "check-square" : "square"} size={17} />
           <Text style={{ fontFamily: "QuickSand-Bold" }}>Salvar Senha</Text>
         </TouchableOpacity>
-        <View style={{ gap: 20, marginVertical: 13, flex: 1 }}>
+        <View style={{ gap: 20, marginVertical: 13 }}>
           <ButtonComponent label="Entrar" onPress={handleLogin} />
 
           <View style={{ gap: 7 }}>
